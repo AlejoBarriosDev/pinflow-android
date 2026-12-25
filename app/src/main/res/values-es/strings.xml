@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A. App Identity & Live Wallpaper Service Metadata -->
+    <string name="app_name">PinFlow</string>
+    <string name="wallpaper_service_description">Motor de fondos de video y pantalla dual para Principal y Bloqueo</string>
+
+    <!-- B. Bottom Navigation Tabs -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- C. Common Actions, Screen Labels & Formatters -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_apply">Aplicar</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_got_it">Entendido</string>
+    <string name="action_clear">Limpiar</string>
+    <string name="label_home_screen">Pantalla Principal</string>
+    <string name="label_lock_screen">Pantalla de Bloqueo</string>
+    <string name="label_both_screens">Ambas pantallas</string>
+    <string name="label_home_short">Principal</string>
+    <string name="label_lock_short">Bloqueo</string>
+    <string name="label_not_set">Sin configurar</string>
+    <string name="size_mb_format">%1$.1f MB</string>
+    <string name="speed_value_format">%1$sx</string>
+
+    <!-- D. Home Screen -->
+    <string name="home_subtitle">Fondos de video para Principal y Bloqueo</string>
+    <string name="home_url_card_title">Pega un enlace de fondo</string>
+    <string name="home_url_input_label">URL de Pinterest, video o web</string>
+    <string name="home_url_input_placeholder">https://pin.it/… o cualquier enlace de video</string>
+    <string name="home_btn_paste">Pegar</string>
+    <string name="home_btn_extract">Obtener fondo</string>
+    <string name="home_btn_import_local">Importar video local</string>
+    <string name="home_btn_import_media_desc">Elige un video, GIF o imagen de tu dispositivo</string>
+    <string name="home_clipboard_empty">El portapapeles está vacío</string>
+    <string name="home_clipboard_no_url">No se encontró un enlace válido en el portapapeles</string>
+    <string name="home_shared_url_received">Enlace recibido desde Compartir</string>
+    <string name="home_active_section_title">Fondos activos</string>
+    <string name="home_active_live_badge">Activo</string>
+    <string name="home_active_inactive_badge">Sin activar</string>
+    <string name="home_active_slot_video">Fondo de video</string>
+    <string name="home_active_slot_gif">GIF animado</string>
+    <string name="home_active_slot_image">Imagen estática</string>
+    <string name="home_active_slot_frozen">Primer fotograma congelado</string>
+    <string name="home_active_slot_solid">Color sólido</string>
+    <string name="home_active_slot_empty">Predeterminado del sistema</string>
+    <string name="home_sources_title">Fuentes compatibles</string>
+    <string name="home_chip_pinterest">Pinterest</string>
+    <string name="home_chip_mp4">MP4 / WebM</string>
+    <string name="home_chip_hls">HLS</string>
+    <string name="home_chip_gif">GIF</string>
+    <string name="home_chip_web">Cualquier Web</string>
+    <string name="home_pinterest_guide_title">Comparte directo desde Pinterest</string>
+    <string name="home_pinterest_guide_body">En Pinterest, pulsa Compartir en cualquier Pin de video y elige PinFlow para descargarlo y previsualizarlo automáticamente.</string>
+    <string name="home_status_extracting">Analizando enlace…</string>
+    <string name="home_status_downloading">Descargando archivo…</string>
+    <string name="home_status_downloading_percent">Descargando… %1$d%%</string>
+    <string name="home_status_caching_hls">Guardando stream HLS sin conexión…</string>
+    <string name="home_status_importing">Importando archivo local…</string>
+    <string name="home_status_cancelled">Descarga cancelada</string>
+
+    <!-- E. Preview & Apply Screen -->
+    <string name="preview_title">Vista Previa y Aplicar</string>
+    <string name="preview_item_not_found">Fondo no encontrado en la biblioteca local</string>
+    <string name="preview_media_load_error">No se pudo cargar la vista previa</string>
+    <string name="preview_overlay_title">Simulación de pantalla</string>
+    <string name="preview_overlay_off">Limpia</string>
+    <string name="preview_overlay_lock">Bloqueo</string>
+    <string name="preview_overlay_home">Principal</string>
+    <string name="preview_sim_clock_time">09:41</string>
+    <string name="preview_sim_clock_date">Mar, 22 dic</string>
+    <string name="preview_target_title">Dónde aplicar</string>
+    <string name="preview_target_both">Ambas</string>
+    <string name="preview_target_home_only">Solo Principal</string>
+    <string name="preview_target_lock_only">Solo Bloqueo</string>
+    <string name="preview_target_custom_dual">Personalizado</string>
+    <string name="preview_target_both_desc">Mismo fondo en Pantalla Principal y Bloqueo</string>
+    <string name="preview_target_home_only_desc">Video solo en Principal; tu pantalla de bloqueo actual queda intacta</string>
+    <string name="preview_target_lock_only_desc">Video en Bloqueo; elige un fondo ligero para la Pantalla Principal</string>
+    <string name="preview_target_custom_dual_desc">Configura Principal y Bloqueo por separado (incluso dos videos)</string>
+    <string name="preview_complementary_home_title">Fondo para Pantalla Principal</string>
+    <string name="preview_complementary_lock_title">Fondo para Pantalla de Bloqueo</string>
+    <string name="preview_slot_option_frozen">Primer fotograma</string>
+    <string name="preview_slot_option_gallery">Foto de galería</string>
+    <string name="preview_slot_option_solid">Color sólido</string>
+    <string name="preview_slot_option_library_video">Otro video</string>
+    <string name="preview_slot_pick_color">Elige un color de fondo</string>
+    <string name="preview_slot_pick_video_title">Selecciona un video de la Biblioteca</string>
+    <string name="preview_slot_no_other_videos">Descarga otro video primero para usar dos videos distintos</string>
+    <string name="preview_slot_gallery_selected">Imagen de galería seleccionada</string>
+    <string name="preview_slot_choose_gallery">Elegir de la galería</string>
+    <string name="preview_controls_title">Controles de reproducción</string>
+    <string name="preview_control_audio">Audio</string>
+    <string name="preview_control_muted">Silenciado</string>
+    <string name="preview_control_unmuted">Con audio</string>
+    <string name="preview_control_scale">Ajuste</string>
+    <string name="preview_scale_center_crop">Recortar (Crop)</string>
+    <string name="preview_scale_fit">Ajustar (Fit)</string>
+    <string name="preview_control_speed">Velocidad</string>
+    <string name="preview_control_double_tap">Doble toque para pausar/reanudar</string>
+    <string name="preview_static_notice">Este enlace es una imagen estática. Aplícala directamente o úsala como fondo de Principal/Bloqueo.</string>
+    <string name="preview_static_apply_title">Fondo estático directo</string>
+    <string name="preview_btn_apply_live">Aplicar fondo animado</string>
+    <string name="preview_btn_apply_live_instant">Actualizar fondo activo</string>
+    <string name="preview_btn_apply_static_both">Aplicar imagen (Ambas)</string>
+    <string name="preview_btn_apply_static_home">Aplicar imagen (Principal)</string>
+    <string name="preview_btn_apply_static_lock">Aplicar imagen (Bloqueo)</string>
+    <string name="preview_applied_instant">Fondo actualizado al instante</string>
+    <string name="preview_applied_static_success">Fondo estático aplicado</string>
+    <string name="preview_picker_guide_title">Un paso rápido en Android</string>
+    <string name="preview_picker_guide_home_only">En la vista previa de Android, pulsa Establecer fondo y elige \"Pantalla principal\" para dejar intacta tu pantalla de bloqueo actual.</string>
+    <string name="preview_picker_guide_both_screens">En la vista previa de Android, pulsa Establecer fondo y elige \"Pantalla principal y pantalla de bloqueo\" para que PinFlow gestione ambas pantallas sin cortes.</string>
+    <string name="preview_picker_guide_confirm">Abrir selector de Android</string>
+    <string name="preview_unsupported_live_wallpaper">Este dispositivo no admite fondos de pantalla animados</string>
+    <string name="preview_apply_static_error">No se pudo aplicar el fondo estático</string>
+
+    <!-- F. Library Screen -->
+    <string name="library_title">Biblioteca</string>
+    <string name="library_count_format">%1$d guardados</string>
+    <string name="library_offline_hint">Disponible sin conexión</string>
+    <string name="library_empty_title">Tu biblioteca está vacía</string>
+    <string name="library_empty_body">Pega un enlace de Pinterest, cualquier URL de video o importa un archivo local desde Inicio para crear tu colección sin conexión.</string>
+    <string name="library_empty_cta">Ir a Inicio</string>
+    <string name="library_badge_mp4">MP4</string>
+    <string name="library_badge_hls">HLS</string>
+    <string name="library_badge_gif">GIF</string>
+    <string name="library_badge_img">IMG</string>
+    <string name="library_source_pinterest">Pinterest</string>
+    <string name="library_source_web">Web</string>
+    <string name="library_source_direct">Directo</string>
+    <string name="library_source_local">Local</string>
+    <string name="library_active_home">Principal</string>
+    <string name="library_active_lock">Bloqueo</string>
+    <string name="library_active_both">Principal y Bloqueo</string>
+    <string name="library_delete_title">¿Eliminar fondo?</string>
+    <string name="library_delete_message">Esto eliminará el archivo descargado de tu dispositivo. Si está activo, esa ranura quedará limpia.</string>
+    <string name="library_item_deleted">Fondo eliminado</string>
+    <string name="library_menu_preview">Previsualizar y aplicar</string>
+    <string name="library_menu_delete">Eliminar</string>
+
+    <!-- G. Settings Screen -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_section_playback">Reproducción predeterminada</string>
+    <string name="settings_default_muted">Silenciado por defecto</string>
+    <string name="settings_default_muted_desc">Recomendado para que el fondo nunca interrumpa tu música</string>
+    <string name="settings_default_scale">Ajuste predeterminado</string>
+    <string name="settings_default_speed">Velocidad predeterminada</string>
+    <string name="settings_pause_power_save">Pausar en ahorro de batería</string>
+    <string name="settings_pause_power_save_desc">Pausa el video automáticamente cuando el ahorro de batería está activo</string>
+    <string name="settings_double_tap_pause">Doble toque para pausar/reanudar</string>
+    <string name="settings_double_tap_pause_desc">Toca dos veces un área libre del fondo para pausar o reanudar</string>
+    <string name="settings_section_storage">Almacenamiento local y caché</string>
+    <string name="settings_storage_library_label">Fondos guardados</string>
+    <string name="settings_storage_hls_label">Caché HLS sin conexión</string>
+    <string name="settings_storage_total_label">Espacio total usado</string>
+    <string name="settings_btn_clear_hls">Limpiar caché HLS</string>
+    <string name="settings_btn_clear_library">Borrar biblioteca</string>
+    <string name="settings_hls_cleared">Caché HLS limpiada</string>
+    <string name="settings_clear_library_title">¿Borrar toda la biblioteca?</string>
+    <string name="settings_clear_library_message">Se eliminarán permanentemente todos los fondos descargados, miniaturas y ranuras activas.</string>
+    <string name="settings_library_cleared">Biblioteca borrada</string>
+    <string name="settings_section_appearance">Apariencia</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_dynamic_color">Colores dinámicos Material You</string>
+    <string name="settings_dynamic_color_desc">Adapta los colores de acento a la paleta del sistema (Android 12+)</string>
+    <string name="settings_dynamic_color_unavailable">Disponible en Android 12 o superior</string>
+    <string name="settings_section_language">Idioma</string>
+    <string name="settings_language_label">Idioma de la app</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_section_about">Acerca de</string>
+    <string name="settings_about_version">PinFlow %1$s</string>
+    <string name="settings_about_privacy" formatted="false">Extracción 100% en el dispositivo — sin servidores externos ni permisos invasivos de almacenamiento.</string>
+
+    <!-- H. Extraction, Download, Import & Apply Error Messages -->
+    <string name="error_invalid_url">Enlace inválido. Pega una URL http:// o https:// válida.</string>
+    <string name="error_private_or_unavailable">Este Pin o página es privado, requiere inicio de sesión o no está disponible.</string>
+    <string name="error_no_media_found">No se detectó ningún video, GIF ni imagen en ese enlace.</string>
+    <string name="error_http_code">El servidor respondió con error HTTP %1$d.</string>
+    <string name="error_network">Error de red. Revisa tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="error_network_detail">Error de red: %1$s</string>
+    <string name="error_download_failed">La descarga falló. Revisa tu conexión y vuelve a intentarlo.</string>
+    <string name="error_download_failed_detail">La descarga falló: %1$s</string>
+    <string name="error_hls_cache_failed">No se pudo guardar el stream HLS sin conexión.</string>
+    <string name="error_import_failed">No se pudo importar el archivo seleccionado.</string>
+    <string name="error_import_empty">El archivo seleccionado está vacío o no se puede leer.</string>
+    <string name="error_import_unsupported">Formato no compatible. Elige un archivo MP4, WebM, GIF o imagen.</string>
+    <string name="error_static_bg_copy_failed">No se pudo copiar la imagen de galería seleccionada.</string>
+    <string name="error_apply_wallpaper_disallowed">Cambiar el fondo de pantalla está restringido en este dispositivo.</string>
+
+    <!-- I. Accessibility Content Descriptions -->
+    <string name="cd_clear_url">Limpiar URL</string>
+    <string name="cd_paste_url">Pegar del portapapeles</string>
+    <string name="cd_wallpaper_thumbnail">Miniatura del fondo</string>
+    <string name="cd_more_options">Más opciones</string>
+    <string name="cd_play_pause">Reproducir o pausar</string>
+</resources>

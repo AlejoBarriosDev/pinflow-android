@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pinflow_surface_dark">#0E0D16</color>
+    <color name="pinflow_primary_coral">#FF5E7E</color>
+    <color name="pinflow_secondary_violet">#8B5CF6</color>
+    <color name="pinflow_on_dark">#F4F1FA</color>
+    <color name="pinflow_icon_bg_start">#121020</color>
+    <color name="pinflow_icon_bg_mid">#1C1434</color>
+    <color name="pinflow_icon_bg_end">#2A1648</color>
+</resources>

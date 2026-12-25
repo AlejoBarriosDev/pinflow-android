@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A. App Identity & Live Wallpaper Service Metadata -->
+    <string name="app_name">PinFlow</string>
+    <string name="wallpaper_service_description">Video and dual-screen live wallpaper engine for Home and Lock screens</string>
+
+    <!-- B. Bottom Navigation Tabs -->
+    <string name="nav_home">Home</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- C. Common Actions, Screen Labels & Formatters -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_got_it">Got it</string>
+    <string name="action_clear">Clear</string>
+    <string name="label_home_screen">Home Screen</string>
+    <string name="label_lock_screen">Lock Screen</string>
+    <string name="label_both_screens">Both Screens</string>
+    <string name="label_home_short">Home</string>
+    <string name="label_lock_short">Lock</string>
+    <string name="label_not_set">Not configured</string>
+    <string name="size_mb_format">%1$.1f MB</string>
+    <string name="speed_value_format">%1$sx</string>
+
+    <!-- D. Home Screen -->
+    <string name="home_subtitle">Video wallpapers for Home &amp; Lock</string>
+    <string name="home_url_card_title">Paste a wallpaper link</string>
+    <string name="home_url_input_label">Pinterest, video, or web URL</string>
+    <string name="home_url_input_placeholder">https://pin.it/… or any video URL</string>
+    <string name="home_btn_paste">Paste</string>
+    <string name="home_btn_extract">Get Wallpaper</string>
+    <string name="home_btn_import_local">Import local video</string>
+    <string name="home_btn_import_media_desc">Pick a video, GIF, or image from your device</string>
+    <string name="home_clipboard_empty">Clipboard is empty</string>
+    <string name="home_clipboard_no_url">No valid link found in clipboard</string>
+    <string name="home_shared_url_received">Link received from Share menu</string>
+    <string name="home_active_section_title">Active Wallpapers</string>
+    <string name="home_active_live_badge">Live active</string>
+    <string name="home_active_inactive_badge">Not applied yet</string>
+    <string name="home_active_slot_video">Video wallpaper</string>
+    <string name="home_active_slot_gif">Animated GIF</string>
+    <string name="home_active_slot_image">Static image</string>
+    <string name="home_active_slot_frozen">Frozen first frame</string>
+    <string name="home_active_slot_solid">Solid color</string>
+    <string name="home_active_slot_empty">System default</string>
+    <string name="home_sources_title">Supported sources</string>
+    <string name="home_chip_pinterest">Pinterest</string>
+    <string name="home_chip_mp4">MP4 / WebM</string>
+    <string name="home_chip_hls">HLS</string>
+    <string name="home_chip_gif">GIF</string>
+    <string name="home_chip_web">Any Web</string>
+    <string name="home_pinterest_guide_title">Share directly from Pinterest</string>
+    <string name="home_pinterest_guide_body">In Pinterest, tap Share on any video Pin and pick PinFlow to download and preview it automatically.</string>
+    <string name="home_status_extracting">Analyzing link…</string>
+    <string name="home_status_downloading">Downloading media…</string>
+    <string name="home_status_downloading_percent">Downloading… %1$d%%</string>
+    <string name="home_status_caching_hls">Caching HLS stream offline…</string>
+    <string name="home_status_importing">Importing local file…</string>
+    <string name="home_status_cancelled">Download cancelled</string>
+
+    <!-- E. Preview & Apply Screen -->
+    <string name="preview_title">Preview &amp; Apply</string>
+    <string name="preview_item_not_found">Wallpaper not found in local library</string>
+    <string name="preview_media_load_error">Could not load media preview</string>
+    <string name="preview_overlay_title">Screen simulation</string>
+    <string name="preview_overlay_off">Clean</string>
+    <string name="preview_overlay_lock">Lock</string>
+    <string name="preview_overlay_home">Home</string>
+    <string name="preview_sim_clock_time">09:41</string>
+    <string name="preview_sim_clock_date">Tue, Dec 22</string>
+    <string name="preview_target_title">Where to apply</string>
+    <string name="preview_target_both">Both</string>
+    <string name="preview_target_home_only">Home Only</string>
+    <string name="preview_target_lock_only">Lock Only</string>
+    <string name="preview_target_custom_dual">Custom</string>
+    <string name="preview_target_both_desc">Same wallpaper on Home and Lock screen</string>
+    <string name="preview_target_home_only_desc">Video on Home only; your current Lock screen stays untouched</string>
+    <string name="preview_target_lock_only_desc">Video on Lock screen; choose a lightweight background for Home</string>
+    <string name="preview_target_custom_dual_desc">Configure Home and Lock screens independently (even two videos)</string>
+    <string name="preview_complementary_home_title">Home Screen background</string>
+    <string name="preview_complementary_lock_title">Lock Screen background</string>
+    <string name="preview_slot_option_frozen">Frozen frame</string>
+    <string name="preview_slot_option_gallery">Gallery photo</string>
+    <string name="preview_slot_option_solid">Solid color</string>
+    <string name="preview_slot_option_library_video">Library video</string>
+    <string name="preview_slot_pick_color">Choose background color</string>
+    <string name="preview_slot_pick_video_title">Select a video from Library</string>
+    <string name="preview_slot_no_other_videos">Download another video first to use two different videos</string>
+    <string name="preview_slot_gallery_selected">Gallery image selected</string>
+    <string name="preview_slot_choose_gallery">Choose from gallery</string>
+    <string name="preview_controls_title">Playback controls</string>
+    <string name="preview_control_audio">Sound</string>
+    <string name="preview_control_muted">Muted</string>
+    <string name="preview_control_unmuted">Audio on</string>
+    <string name="preview_control_scale">Framing</string>
+    <string name="preview_scale_center_crop">Center-Crop</string>
+    <string name="preview_scale_fit">Fit</string>
+    <string name="preview_control_speed">Speed</string>
+    <string name="preview_control_double_tap">Double-tap to pause/resume</string>
+    <string name="preview_static_notice">This link is a static image. Apply it directly or use it as a Home/Lock background.</string>
+    <string name="preview_static_apply_title">Direct static wallpaper</string>
+    <string name="preview_btn_apply_live">Apply Live Wallpaper</string>
+    <string name="preview_btn_apply_live_instant">Update Active Wallpaper</string>
+    <string name="preview_btn_apply_static_both">Set Static (Both)</string>
+    <string name="preview_btn_apply_static_home">Set Static (Home)</string>
+    <string name="preview_btn_apply_static_lock">Set Static (Lock)</string>
+    <string name="preview_applied_instant">Wallpaper updated immediately</string>
+    <string name="preview_applied_static_success">Static wallpaper applied</string>
+    <string name="preview_picker_guide_title">One quick step in Android</string>
+    <string name="preview_picker_guide_home_only">In Android\'s wallpaper preview, tap Set Wallpaper and choose \"Home screen\" so your current Lock screen stays untouched.</string>
+    <string name="preview_picker_guide_both_screens">In Android\'s wallpaper preview, tap Set Wallpaper and choose \"Home screen and lock screen\" so PinFlow can manage both screens seamlessly.</string>
+    <string name="preview_picker_guide_confirm">Open Wallpaper Picker</string>
+    <string name="preview_unsupported_live_wallpaper">This device does not support Live Wallpapers</string>
+    <string name="preview_apply_static_error">Could not apply static wallpaper</string>
+
+    <!-- F. Library Screen -->
+    <string name="library_title">Library</string>
+    <string name="library_count_format">%1$d saved</string>
+    <string name="library_offline_hint">Available offline</string>
+    <string name="library_empty_title">Your library is empty</string>
+    <string name="library_empty_body">Paste a Pinterest link, any video URL, or import a local file from Home to build your offline collection.</string>
+    <string name="library_empty_cta">Go to Home</string>
+    <string name="library_badge_mp4">MP4</string>
+    <string name="library_badge_hls">HLS</string>
+    <string name="library_badge_gif">GIF</string>
+    <string name="library_badge_img">IMG</string>
+    <string name="library_source_pinterest">Pinterest</string>
+    <string name="library_source_web">Web</string>
+    <string name="library_source_direct">Direct</string>
+    <string name="library_source_local">Local</string>
+    <string name="library_active_home">Home</string>
+    <string name="library_active_lock">Lock</string>
+    <string name="library_active_both">Home &amp; Lock</string>
+    <string name="library_delete_title">Delete wallpaper?</string>
+    <string name="library_delete_message">This removes the downloaded file from your device. If it is currently active, that screen slot will be cleared.</string>
+    <string name="library_item_deleted">Wallpaper deleted</string>
+    <string name="library_menu_preview">Preview &amp; Apply</string>
+    <string name="library_menu_delete">Delete</string>
+
+    <!-- G. Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_playback">Default Playback</string>
+    <string name="settings_default_muted">Start muted</string>
+    <string name="settings_default_muted_desc">Recommended so wallpapers never interrupt your music</string>
+    <string name="settings_default_scale">Default framing</string>
+    <string name="settings_default_speed">Default speed</string>
+    <string name="settings_pause_power_save">Pause in Battery Saver</string>
+    <string name="settings_pause_power_save_desc">Automatically pauses video when Android Battery Saver is active</string>
+    <string name="settings_double_tap_pause">Double-tap to pause/resume</string>
+    <string name="settings_double_tap_pause_desc">Double-tap an empty area of your wallpaper to toggle playback</string>
+    <string name="settings_section_storage">Local Storage &amp; Cache</string>
+    <string name="settings_storage_library_label">Saved wallpapers</string>
+    <string name="settings_storage_hls_label">HLS offline cache</string>
+    <string name="settings_storage_total_label">Total space used</string>
+    <string name="settings_btn_clear_hls">Clear HLS Cache</string>
+    <string name="settings_btn_clear_library">Clear Library</string>
+    <string name="settings_hls_cleared">HLS cache cleared</string>
+    <string name="settings_clear_library_title">Clear entire library?</string>
+    <string name="settings_clear_library_message">All downloaded wallpapers, thumbnails, and active wallpaper slots will be deleted permanently.</string>
+    <string name="settings_library_cleared">Library cleared</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_dynamic_color">Material You dynamic colors</string>
+    <string name="settings_dynamic_color_desc">Adapt accent colors to your system palette (Android 12+)</string>
+    <string name="settings_dynamic_color_unavailable">Available on Android 12 and higher</string>
+    <string name="settings_section_language">Language</string>
+    <string name="settings_language_label">App language</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_about_version">PinFlow %1$s</string>
+    <string name="settings_about_privacy" formatted="false">100% on-device extraction — zero external servers or storage permissions required.</string>
+
+    <!-- H. Extraction, Download, Import & Apply Error Messages -->
+    <string name="error_invalid_url">Invalid link. Paste a valid http:// or https:// URL.</string>
+    <string name="error_private_or_unavailable">This Pin or page is private, login-restricted, or unavailable.</string>
+    <string name="error_no_media_found">No video, GIF, or image was detected on that link.</string>
+    <string name="error_http_code">Server returned HTTP error %1$d.</string>
+    <string name="error_network">Network error. Check your internet connection and try again.</string>
+    <string name="error_network_detail">Network error: %1$s</string>
+    <string name="error_download_failed">Download failed. Check your connection and retry.</string>
+    <string name="error_download_failed_detail">Download failed: %1$s</string>
+    <string name="error_hls_cache_failed">Could not cache HLS stream offline.</string>
+    <string name="error_import_failed">Could not import the selected file.</string>
+    <string name="error_import_empty">The selected file is empty or unreadable.</string>
+    <string name="error_import_unsupported">Unsupported file format. Choose an MP4, WebM, GIF, or image.</string>
+    <string name="error_static_bg_copy_failed">Could not copy the selected gallery image.</string>
+    <string name="error_apply_wallpaper_disallowed">Changing wallpaper is restricted on this device.</string>
+
+    <!-- I. Accessibility Content Descriptions -->
+    <string name="cd_clear_url">Clear URL</string>
+    <string name="cd_paste_url">Paste from clipboard</string>
+    <string name="cd_wallpaper_thumbnail">Wallpaper thumbnail</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_play_pause">Play or pause</string>
+</resources>

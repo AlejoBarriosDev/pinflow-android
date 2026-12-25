@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillAlpha="0.48"
+        android:fillColor="@color/pinflow_secondary_violet"
+        android:pathData="M39,31 L59,31 Q65,31 65,37 L65,71 Q65,77 59,77 L39,77 Q33,77 33,71 L33,37 Q33,31 39,31 Z" />
+    <path android:pathData="M46,29 L67,29 Q73,29 73,35 L73,73 Q73,79 67,79 L46,79 Q40,79 40,73 L40,35 Q40,29 46,29 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="40"
+                android:startY="29"
+                android:endX="73"
+                android:endY="79"
+                android:type="linear">
+                <item android:color="@color/pinflow_primary_coral" android:offset="0.0" />
+                <item android:color="@color/pinflow_secondary_violet" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="@color/pinflow_on_dark"
+        android:pathData="M52,45.5 C52,44.2 53.4,43.4 54.5,44.1 L65.2,50.6 C66.3,51.3 66.3,52.7 65.2,53.4 L54.5,59.9 C53.4,60.6 52,59.8 52,58.5 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M45,69 Q51.5,65.5 56.5,69 T68,69"
+        android:strokeAlpha="0.85"
+        android:strokeColor="@color/pinflow_on_dark"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+</vector>

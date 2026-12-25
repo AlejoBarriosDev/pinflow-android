@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <path android:pathData="M0,0h128v128h-128z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="128"
+                android:endY="128"
+                android:type="linear">
+                <item android:color="@color/pinflow_icon_bg_start" android:offset="0.0" />
+                <item android:color="@color/pinflow_icon_bg_mid" android:offset="0.55" />
+                <item android:color="@color/pinflow_icon_bg_end" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="@color/pinflow_secondary_violet"
+        android:pathData="M104,24m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0" />
+    <path
+        android:fillAlpha="0.18"
+        android:fillColor="@color/pinflow_primary_coral"
+        android:pathData="M24,104m-30,0a30,30 0,1 1,60 0a30,30 0,1 1,-60 0" />
+    <path
+        android:fillAlpha="0.48"
+        android:fillColor="@color/pinflow_secondary_violet"
+        android:pathData="M43,34 L69,34 Q76,34 76,41 L76,87 Q76,94 69,94 L43,94 Q36,94 36,87 L36,41 Q36,34 43,34 Z" />
+    <path android:pathData="M53,30 L81,30 Q88,30 88,37 L88,91 Q88,98 81,98 L53,98 Q46,98 46,91 L46,37 Q46,30 53,30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="46"
+                android:startY="30"
+                android:endX="88"
+                android:endY="98"
+                android:type="linear">
+                <item android:color="@color/pinflow_primary_coral" android:offset="0.0" />
+                <item android:color="@color/pinflow_secondary_violet" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="@color/pinflow_on_dark"
+        android:pathData="M61,53.5 C61,52.0 62.7,51.0 64.0,51.8 L77.5,60.3 C78.8,61.1 78.8,62.9 77.5,63.7 L64.0,72.2 C62.7,73.0 61,72.0 61,70.5 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M53,84 Q61,79.5 67,84 T81,84"
+        android:strokeAlpha="0.85"
+        android:strokeColor="@color/pinflow_on_dark"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.0" />
+</vector>

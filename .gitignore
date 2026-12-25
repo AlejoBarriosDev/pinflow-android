@@ -1,0 +1,30 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+*.dex
+
+# Local configuration & IDE files
+/local.properties
+*.iml
+/.idea/
+.DS_Store
+
+# Gradle & Kotlin build outputs
+.gradle/
+.kotlin/
+/build/
+*/build/
+
+# Android profiling / native / signing artifacts
+/captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+*.jks
+*.keystore
+
+# Editor swap files
+*.swp
+*.swo
+*~
