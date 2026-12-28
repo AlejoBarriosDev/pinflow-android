@@ -22,6 +22,7 @@ object WallpaperCompatibilityPolicy {
     const val PKG_OPLUS_WALLPAPERS = "com.oplus.wallpapers"
     const val PKG_HEYTAP_THEMESTORE = "com.heytap.themestore"
     const val PKG_VIVO_LIVE_WALLPAPER = "com.vivo.livewallpaper"
+    const val ADB_ENABLE_LIVE_PICKER_CMD = "adb shell pm enable --user 0 $PKG_AOSP_LIVE_PICKER"
 
     private const val CLS_AOSP_LIVE_CHANGE = "com.android.wallpaper.livepicker.LiveWallpaperChange"
     private const val CLS_AOSP_LIVE_ACTIVITY = "com.android.wallpaper.livepicker.LiveWallpaperActivity"
@@ -220,6 +221,7 @@ object WallpaperCompatibilityPolicy {
         hasLiveChooser: Boolean,
         isIgnoringBatteryOptimizations: Boolean,
         oemFamily: OemFamily,
+        isLivePickerDisabled: Boolean = false,
     ): List<CompatibilityIssue> {
         val issues = mutableListOf<CompatibilityIssue>()
 
@@ -241,6 +243,13 @@ object WallpaperCompatibilityPolicy {
             issues += CompatibilityIssue(
                 kind = CompatibilityIssueKind.SET_WALLPAPER_DISALLOWED,
                 severity = IssueSeverity.BLOCKER,
+                oemFamily = oemFamily,
+            )
+        }
+        if (isLivePickerDisabled) {
+            issues += CompatibilityIssue(
+                kind = CompatibilityIssueKind.LIVE_WALLPAPER_PICKER_DISABLED,
+                severity = IssueSeverity.WARNING,
                 oemFamily = oemFamily,
             )
         }

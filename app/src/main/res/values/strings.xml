@@ -242,6 +242,11 @@
     <string name="requirements_battery_active">Allowing unrestricted battery helps prevent Android from stopping your animated wallpaper.</string>
     <string name="requirements_oem_quirk_title">Manufacturer tips (%1$s)</string>
     <string name="requirements_oem_quirk_body">Some devices hide or restrict third-party live wallpapers. Open diagnostics or check Google Wallpapers if PinFlow does not appear.</string>
+    <string name="requirements_picker_disabled_title">Live Wallpaper Picker is disabled</string>
+    <string name="requirements_picker_disabled_body">This device has com.android.wallpaper.livepicker installed, but it is disabled by the manufacturer. Try enabling it from its App Info screen or via ADB from a computer.</string>
+    <string name="requirements_btn_open_live_picker_info">Open LivePicker info</string>
+    <string name="requirements_btn_copy_adb">Copy ADB command</string>
+    <string name="requirements_adb_copied">ADB command copied to clipboard</string>
     <string name="requirements_btn_diagnostics">Diagnostics</string>
     <string name="requirements_btn_battery_settings">Battery settings</string>
     <string name="requirements_btn_app_settings">App settings</string>

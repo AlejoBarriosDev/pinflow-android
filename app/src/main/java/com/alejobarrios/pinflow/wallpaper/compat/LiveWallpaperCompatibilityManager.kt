@@ -83,6 +83,11 @@ class LiveWallpaperCompatibilityManager(
             probePackage(pm, pkg)
         }
 
+        val isLivePickerDisabled = probedPackages.any {
+            it.packageName == WallpaperCompatibilityPolicy.PKG_AOSP_LIVE_PICKER &&
+                it.state == PackageProbeState.INSTALLED_DISABLED
+        }
+
         val issues = WallpaperCompatibilityPolicy.evaluateIssues(
             hasLiveWallpaperFeature = hasLiveFeature,
             isWallpaperSupported = isWallpaperSupported,
@@ -91,6 +96,7 @@ class LiveWallpaperCompatibilityManager(
             hasLiveChooser = chooserActivities.isNotEmpty(),
             isIgnoringBatteryOptimizations = isIgnoringBattery,
             oemFamily = oemFamily,
+            isLivePickerDisabled = isLivePickerDisabled,
         )
 
         return LiveWallpaperCompatibilityReport(
@@ -203,10 +209,13 @@ class LiveWallpaperCompatibilityManager(
         }
     }
 
-    fun openAppDetailsSettings(context: Context): Boolean {
+    fun openAppDetailsSettings(context: Context): Boolean =
+        openPackageAppDetailsSettings(context, context.packageName)
+
+    fun openPackageAppDetailsSettings(context: Context, packageName: String): Boolean {
         val intent = Intent(
             Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-            Uri.fromParts("package", context.packageName, null),
+            Uri.fromParts("package", packageName, null),
         )
         if (context !is Activity) {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -215,7 +224,7 @@ class LiveWallpaperCompatibilityManager(
             context.startActivity(intent)
             true
         }.onFailure {
-            onWarningLog?.invoke("Failed to open app details settings: ${it.javaClass.simpleName}: ${it.message}")
+            onWarningLog?.invoke("Failed to open app details for $packageName: ${it.javaClass.simpleName}: ${it.message}")
         }.getOrDefault(false)
     }
 

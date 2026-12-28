@@ -170,6 +170,8 @@ private fun RequirementIssueRow(
         }
     }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
+
     val title = when (issue.kind) {
         CompatibilityIssueKind.LIVE_WALLPAPER_FEATURE_MISSING ->
             stringResource(R.string.requirements_live_feature_title)
@@ -177,6 +179,8 @@ private fun RequirementIssueRow(
             stringResource(R.string.requirements_wallpaper_supported_title)
         CompatibilityIssueKind.SET_WALLPAPER_DISALLOWED ->
             stringResource(R.string.requirements_wallpaper_allowed_title)
+        CompatibilityIssueKind.LIVE_WALLPAPER_PICKER_DISABLED ->
+            stringResource(R.string.requirements_picker_disabled_title)
         CompatibilityIssueKind.NO_LIVE_WALLPAPER_PICKER ->
             stringResource(R.string.requirements_picker_title)
         CompatibilityIssueKind.BATTERY_OPTIMIZATION_ACTIVE ->
@@ -192,6 +196,8 @@ private fun RequirementIssueRow(
             stringResource(R.string.requirements_wallpaper_not_supported)
         CompatibilityIssueKind.SET_WALLPAPER_DISALLOWED ->
             stringResource(R.string.error_apply_wallpaper_disallowed)
+        CompatibilityIssueKind.LIVE_WALLPAPER_PICKER_DISABLED ->
+            stringResource(R.string.requirements_picker_disabled_body)
         CompatibilityIssueKind.NO_LIVE_WALLPAPER_PICKER ->
             stringResource(R.string.requirements_picker_missing)
         CompatibilityIssueKind.BATTERY_OPTIMIZATION_ACTIVE ->
@@ -227,6 +233,41 @@ private fun RequirementIssueRow(
                 CompatibilityIssueKind.BATTERY_OPTIMIZATION_ACTIVE -> {
                     OutlinedButton(onClick = onOpenBatterySettings) {
                         Text(stringResource(R.string.requirements_btn_battery_settings))
+                    }
+                }
+                CompatibilityIssueKind.LIVE_WALLPAPER_PICKER_DISABLED -> {
+                    OutlinedButton(
+                        onClick = {
+                            val intent = android.content.Intent(
+                                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.fromParts(
+                                    "package",
+                                    com.alejobarrios.pinflow.wallpaper.compat.WallpaperCompatibilityPolicy.PKG_AOSP_LIVE_PICKER,
+                                    null,
+                                ),
+                            )
+                            runCatching { context.startActivity(intent) }
+                        },
+                    ) {
+                        Text(stringResource(R.string.requirements_btn_open_live_picker_info))
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                            clipboard?.setPrimaryClip(
+                                android.content.ClipData.newPlainText(
+                                    "ADB command",
+                                    com.alejobarrios.pinflow.wallpaper.compat.WallpaperCompatibilityPolicy.ADB_ENABLE_LIVE_PICKER_CMD,
+                                ),
+                            )
+                            android.widget.Toast.makeText(
+                                context,
+                                R.string.requirements_adb_copied,
+                                android.widget.Toast.LENGTH_SHORT,
+                            ).show()
+                        },
+                    ) {
+                        Text(stringResource(R.string.requirements_btn_copy_adb))
                     }
                 }
                 CompatibilityIssueKind.NO_LIVE_WALLPAPER_PICKER,

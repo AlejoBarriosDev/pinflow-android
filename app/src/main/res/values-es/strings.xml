@@ -242,6 +242,11 @@
     <string name="requirements_battery_active">Permitir batería sin restricciones ayuda a evitar que Android detenga tu fondo animado.</string>
     <string name="requirements_oem_quirk_title">Recomendaciones del fabricante (%1$s)</string>
     <string name="requirements_oem_quirk_body">Algunos teléfonos ocultan o restringen fondos animados de terceros. Abre el diagnóstico o revisa Google Wallpapers si PinFlow no aparece.</string>
+    <string name="requirements_picker_disabled_title">Selector de fondos animados deshabilitado</string>
+    <string name="requirements_picker_disabled_body">El sistema tiene instalado com.android.wallpaper.livepicker pero está deshabilitado por el fabricante. Puedes intentar habilitarlo desde su pantalla de información o usando el comando ADB desde un PC.</string>
+    <string name="requirements_btn_open_live_picker_info">Abrir info de LivePicker</string>
+    <string name="requirements_btn_copy_adb">Copiar comando ADB</string>
+    <string name="requirements_adb_copied">Comando ADB copiado al portapapeles</string>
     <string name="requirements_btn_diagnostics">Diagnóstico</string>
     <string name="requirements_btn_battery_settings">Ajustes de batería</string>
     <string name="requirements_btn_app_settings">Ajustes de la app</string>

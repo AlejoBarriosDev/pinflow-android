@@ -170,4 +170,35 @@ class WallpaperCompatibilityPolicyTest {
         )
         assertEquals(null, WallpaperCompatibilityPolicy.firstSystemBlocker(onlyMissingFeature))
     }
+
+    @Test
+    fun evaluateIssues_flagsDisabledAospLivePicker() {
+        val withDisabled = WallpaperCompatibilityPolicy.evaluateIssues(
+            hasLiveWallpaperFeature = false,
+            isWallpaperSupported = true,
+            isSetWallpaperAllowed = true,
+            hasDirectLivePicker = false,
+            hasLiveChooser = false,
+            isIgnoringBatteryOptimizations = false,
+            oemFamily = OemFamily.MOTOROLA,
+            isLivePickerDisabled = true,
+        )
+        assertTrue(withDisabled.any { it.kind == CompatibilityIssueKind.LIVE_WALLPAPER_PICKER_DISABLED })
+
+        val withoutDisabled = WallpaperCompatibilityPolicy.evaluateIssues(
+            hasLiveWallpaperFeature = true,
+            isWallpaperSupported = true,
+            isSetWallpaperAllowed = true,
+            hasDirectLivePicker = true,
+            hasLiveChooser = true,
+            isIgnoringBatteryOptimizations = true,
+            oemFamily = OemFamily.PIXEL,
+            isLivePickerDisabled = false,
+        )
+        assertFalse(withoutDisabled.any { it.kind == CompatibilityIssueKind.LIVE_WALLPAPER_PICKER_DISABLED })
+        assertEquals(
+            "adb shell pm enable --user 0 com.android.wallpaper.livepicker",
+            WallpaperCompatibilityPolicy.ADB_ENABLE_LIVE_PICKER_CMD,
+        )
+    }
 }
