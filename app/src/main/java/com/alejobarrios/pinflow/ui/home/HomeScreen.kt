@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material.icons.rounded.Wallpaper
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -55,9 +56,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -70,16 +74,24 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alejobarrios.pinflow.R
+import com.alejobarrios.pinflow.diagnostics.DiagnosticsLogStore
+import com.alejobarrios.pinflow.diagnostics.DiagnosticsReportBuilder
 import com.alejobarrios.pinflow.domain.model.DownloadState
 import com.alejobarrios.pinflow.domain.model.MediaType
 import com.alejobarrios.pinflow.domain.model.ScreenSlotConfig
 import com.alejobarrios.pinflow.domain.model.WallpaperItem
+import com.alejobarrios.pinflow.ui.components.DiagnosticsReportDialog
 import com.alejobarrios.pinflow.ui.components.MediaBadgePill
+import com.alejobarrios.pinflow.ui.components.RequirementsStatusCard
 import com.alejobarrios.pinflow.ui.components.WallpaperThumbnail
 import com.alejobarrios.pinflow.ui.components.extractionErrorMessage
 import com.alejobarrios.pinflow.ui.components.slotSummaryLabel
+import com.alejobarrios.pinflow.wallpaper.compat.LiveWallpaperCompatibilityManager
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -89,11 +101,31 @@ fun HomeScreen(
     pendingSharedText: String?,
     onSharedTextConsumed: () -> Unit,
     onNavigateToPreview: (String) -> Unit,
+    compatibilityManager: LiveWallpaperCompatibilityManager? = null,
+    diagnosticsLogStore: DiagnosticsLogStore? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+
+    val resolvedCompatManager = remember(compatibilityManager, context) {
+        compatibilityManager ?: LiveWallpaperCompatibilityManager(context.applicationContext)
+    }
+    val resolvedLogStore = remember(diagnosticsLogStore, context) {
+        diagnosticsLogStore ?: DiagnosticsLogStore(context.filesDir)
+    }
+
+    var compatibilityReport by remember {
+        mutableStateOf(resolvedCompatManager.inspectDevice())
+    }
+    var dismissRequirementsCard by remember { mutableStateOf(false) }
+    var showPendingCrashDialog by remember {
+        mutableStateOf(resolvedLogStore.hasPendingCrash())
+    }
+    var showDiagnosticsDialog by remember { mutableStateOf(false) }
+    var diagnosticsReportText by remember { mutableStateOf("") }
 
     val mediaPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -105,6 +137,18 @@ fun HomeScreen(
 
     LaunchedEffect(Unit) {
         viewModel.refreshLiveWallpaperStatus(context)
+        showPendingCrashDialog = resolvedLogStore.hasPendingCrash()
+    }
+
+    DisposableEffect(lifecycleOwner, resolvedCompatManager, context) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.refreshLiveWallpaperStatus(context)
+                compatibilityReport = resolvedCompatManager.inspectDevice()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     LaunchedEffect(pendingSharedText) {
@@ -180,6 +224,35 @@ fun HomeScreen(
                             .size(24.dp),
                     )
                 }
+            }
+
+            // Non-blocking Startup Permissions & Compatibility Checks
+            val shouldShowRequirements = compatibilityReport.issues.isNotEmpty() &&
+                (compatibilityReport.hasBlocker || !dismissRequirementsCard)
+            if (shouldShowRequirements) {
+                RequirementsStatusCard(
+                    report = compatibilityReport,
+                    onOpenDiagnostics = {
+                        diagnosticsReportText = DiagnosticsReportBuilder.buildReport(
+                            compatibilityReport = resolvedCompatManager.inspectDevice(),
+                            lastPickerAttempts = resolvedCompatManager.getLastAttempts(),
+                            logStore = resolvedLogStore,
+                        )
+                        resolvedLogStore.clearPendingCrash()
+                        showPendingCrashDialog = false
+                        showDiagnosticsDialog = true
+                    },
+                    onOpenBatterySettings = {
+                        resolvedCompatManager.openBatteryOptimizationSettings(context)
+                    },
+                    onOpenAppSettings = {
+                        resolvedCompatManager.openAppDetailsSettings(context)
+                    },
+                    onOpenGoogleWallpapers = {
+                        resolvedCompatManager.openPlayStoreListing(context)
+                    },
+                    onDismiss = { dismissRequirementsCard = true },
+                )
             }
 
             // URL Paste Card
@@ -429,6 +502,58 @@ fun HomeScreen(
 
             Spacer(Modifier.height(8.dp))
         }
+    }
+
+    if (showPendingCrashDialog) {
+        AlertDialog(
+            onDismissRequest = {
+                resolvedLogStore.clearPendingCrash()
+                showPendingCrashDialog = false
+            },
+            title = { Text(stringResource(R.string.diagnostics_crash_dialog_title)) },
+            text = { Text(stringResource(R.string.diagnostics_crash_dialog_message)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        diagnosticsReportText = DiagnosticsReportBuilder.buildReport(
+                            compatibilityReport = resolvedCompatManager.inspectDevice(),
+                            lastPickerAttempts = resolvedCompatManager.getLastAttempts(),
+                            logStore = resolvedLogStore,
+                        )
+                        resolvedLogStore.clearPendingCrash()
+                        showPendingCrashDialog = false
+                        showDiagnosticsDialog = true
+                    },
+                ) {
+                    Text(stringResource(R.string.diagnostics_crash_btn_view))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        resolvedLogStore.clearPendingCrash()
+                        showPendingCrashDialog = false
+                    },
+                ) {
+                    Text(stringResource(R.string.diagnostics_crash_btn_dismiss))
+                }
+            },
+        )
+    }
+
+    if (showDiagnosticsDialog) {
+        DiagnosticsReportDialog(
+            reportText = diagnosticsReportText,
+            onClearLogs = {
+                resolvedLogStore.clearAll()
+                diagnosticsReportText = DiagnosticsReportBuilder.buildReport(
+                    compatibilityReport = resolvedCompatManager.inspectDevice(),
+                    lastPickerAttempts = resolvedCompatManager.getLastAttempts(),
+                    logStore = resolvedLogStore,
+                )
+            },
+            onDismiss = { showDiagnosticsDialog = false },
+        )
     }
 }
 

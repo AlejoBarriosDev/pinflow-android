@@ -19,11 +19,13 @@ import androidx.core.content.ContextCompat
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.hls.HlsMediaSource
+import com.alejobarrios.pinflow.PinFlowApplication
 import com.alejobarrios.pinflow.domain.contract.PinFlowAppGraphProvider
 import com.alejobarrios.pinflow.domain.model.ActiveWallpaperConfig
 import com.alejobarrios.pinflow.domain.model.MediaType
@@ -202,8 +204,14 @@ class PinFlowWallpaperService : WallpaperService() {
                     ContextCompat.RECEIVER_NOT_EXPORTED,
                 )
                 receiverRegistered = true
-            } catch (_: Throwable) {
+            } catch (t: Throwable) {
                 receiverRegistered = false
+                (application as? PinFlowApplication)?.diagnosticsLogStore?.log(
+                    level = "WARN",
+                    tag = "WallpaperService",
+                    message = "Failed to register system state receiver: ${t.javaClass.simpleName}: ${t.message}",
+                    throwable = t,
+                )
             }
         }
 
@@ -501,6 +509,15 @@ class PinFlowWallpaperService : WallpaperService() {
                                 renderer.setMediaDimensions(videoSize.width, videoSize.height)
                             }
                         }
+
+                        override fun onPlayerError(error: PlaybackException) {
+                            (application as? PinFlowApplication)?.diagnosticsLogStore?.log(
+                                level = "ERROR",
+                                tag = "WallpaperPlayer",
+                                message = "ExoPlayer error (${error.errorCodeName}): ${error.message}",
+                                throwable = error,
+                            )
+                        }
                     })
                     exoPlayer = this
                 }
@@ -537,7 +554,12 @@ class PinFlowWallpaperService : WallpaperService() {
                 try {
                     player.clearVideoSurface()
                     player.release()
-                } catch (_: Throwable) {
+                } catch (t: Throwable) {
+                    (application as? PinFlowApplication)?.diagnosticsLogStore?.log(
+                        level = "WARN",
+                        tag = "WallpaperPlayer",
+                        message = "Failed to release ExoPlayer: ${t.javaClass.simpleName}: ${t.message}",
+                    )
                 }
             }
             exoPlayer = null

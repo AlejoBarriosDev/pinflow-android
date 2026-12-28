@@ -204,4 +204,67 @@
     <string name="cd_wallpaper_thumbnail">Miniatura del fondo</string>
     <string name="cd_more_options">Más opciones</string>
     <string name="cd_play_pause">Reproducir o pausar</string>
+
+    <!-- J. Diagnostics & Error Report -->
+    <string name="settings_section_diagnostics">Diagnóstico y soporte</string>
+    <string name="settings_diagnostics_desc">Consulta las verificaciones de compatibilidad, errores recientes y comparte un informe si algo no funciona en tu celular.</string>
+    <string name="settings_diagnostics_pending_crash">Hay un registro de cierre inesperado listo para revisar.</string>
+    <string name="settings_diagnostics_btn_view">Ver informe de diagnóstico</string>
+    <string name="diagnostics_dialog_title">Informe de diagnóstico</string>
+    <string name="diagnostics_dialog_subtitle">Incluye versión de la app, modelo, versión de Android, estado de los selectores de fondo y registros recientes. Sin datos personales.</string>
+    <string name="diagnostics_btn_copy">Copiar</string>
+    <string name="diagnostics_btn_share">Compartir</string>
+    <string name="diagnostics_btn_github">Reportar en GitHub</string>
+    <string name="diagnostics_btn_clear">Limpiar registros</string>
+    <string name="diagnostics_copied_toast">Informe de diagnóstico copiado al portapapeles.</string>
+    <string name="diagnostics_copy_failed">No se pudo copiar el informe de diagnóstico.</string>
+    <string name="diagnostics_share_failed">No se pudo abrir el menú para compartir el informe de diagnóstico.</string>
+    <string name="diagnostics_github_open_failed">No se pudo abrir GitHub Issues en el navegador.</string>
+    <string name="diagnostics_logs_cleared">Registros de diagnóstico limpiados.</string>
+    <string name="diagnostics_share_title">Compartir informe de diagnóstico de PinFlow</string>
+    <string name="diagnostics_github_issue_title">Reporte de compatibilidad / error de fondo animado</string>
+    <string name="diagnostics_crash_dialog_title">Se detectó un error anterior</string>
+    <string name="diagnostics_crash_dialog_message">PinFlow se cerró inesperadamente la última vez. Puedes ver y compartir el informe de diagnóstico para ayudar a solucionarlo.</string>
+    <string name="diagnostics_crash_btn_view">Ver informe</string>
+    <string name="diagnostics_crash_btn_dismiss">Descartar</string>
+
+    <!-- K. Startup Requirements & Permissions -->
+    <string name="requirements_title_issues">Verificaciones del dispositivo (%1$d)</string>
+    <string name="requirements_title_blocked">Configuración bloqueada (%1$d)</string>
+    <string name="requirements_live_feature_title">Soporte de fondos animados</string>
+    <string name="requirements_live_feature_missing">Este dispositivo indica que FEATURE_LIVE_WALLPAPER no está disponible. Es posible que solo funcionen fondos estáticos.</string>
+    <string name="requirements_wallpaper_supported_title">Soporte de fondos del sistema</string>
+    <string name="requirements_wallpaper_not_supported">Este perfil o dispositivo Android indica que los fondos de pantalla no están admitidos.</string>
+    <string name="requirements_wallpaper_allowed_title">Permiso para cambiar fondo</string>
+    <string name="requirements_picker_title">Selector de fondos animados</string>
+    <string name="requirements_picker_missing">No se detectó un selector estándar de fondos animados en este teléfono.</string>
+    <string name="requirements_battery_title">Optimización de batería</string>
+    <string name="requirements_battery_active">Permitir batería sin restricciones ayuda a evitar que Android detenga tu fondo animado.</string>
+    <string name="requirements_oem_quirk_title">Recomendaciones del fabricante (%1$s)</string>
+    <string name="requirements_oem_quirk_body">Algunos teléfonos ocultan o restringen fondos animados de terceros. Abre el diagnóstico o revisa Google Wallpapers si PinFlow no aparece.</string>
+    <string name="requirements_btn_diagnostics">Diagnóstico</string>
+    <string name="requirements_btn_battery_settings">Ajustes de batería</string>
+    <string name="requirements_btn_app_settings">Ajustes de la app</string>
+    <string name="requirements_btn_google_wallpapers">Google Wallpapers</string>
+    <string name="requirements_btn_dismiss">Ocultar</string>
+    <string name="requirements_cd_expand">Mostrar detalles</string>
+    <string name="requirements_cd_collapse">Ocultar detalles</string>
+
+    <!-- L. OEM Compatibility Guidance -->
+    <string name="oem_guidance_title_fallback">Selector estándar no disponible</string>
+    <string name="oem_guidance_title_blocked">Bloqueado por políticas de Android</string>
+    <string name="oem_guidance_title_none">No se pudo abrir el selector animado</string>
+    <string name="oem_guidance_body_fallback">Android no pudo abrir la vista previa directa de fondo animado para PinFlow y usó una alternativa genérica. Revisa las indicaciones abajo o comparte un informe de diagnóstico para revisar tu dispositivo.</string>
+    <string name="oem_guidance_body_blocked">Este dispositivo o perfil de trabajo impide actualmente cambiar el fondo de pantalla.</string>
+    <string name="oem_guidance_body_none">Ningún selector compatible de fondos animados respondió en este dispositivo.</string>
+    <string name="oem_guidance_tips_motorola">Motorola (HelloUI / MyUX):\n• Algunos Moto G ocultan o deshabilitan el selector AOSP de fondos animados.\n• Abre Ajustes &gt; Apps &gt; PinFlow &gt; Batería &gt; Sin restricciones.\n• Comparte el informe de diagnóstico para ver qué paquetes de fondos están activos en tu teléfono.</string>
+    <string name="oem_guidance_tips_samsung">Samsung (OneUI):\n• Abre Fondo de pantalla y estilo &gt; Cambiar fondos &gt; Servicios de fondo.\n• Configura el uso de batería de PinFlow en Sin restricciones.</string>
+    <string name="oem_guidance_tips_xiaomi">Xiaomi (HyperOS / MIUI):\n• Algunas versiones requieren configurar primero un fondo de video en Temas.\n• Activa el inicio automático y pon el ahorro de batería en Sin restricciones para PinFlow.</string>
+    <string name="oem_guidance_tips_oplus">Oppo / Realme / OnePlus (ColorOS / OxygenOS):\n• Revisa Fondos o Tienda de temas para ver opciones de fondo animado/video.\n• Permite actividad en segundo plano y desactiva la optimización de batería para PinFlow.</string>
+    <string name="oem_guidance_tips_vivo">Vivo (Funtouch / OriginOS):\n• Algunas ROM restringen los selectores de fondos animados de terceros.\n• Permite alto consumo en segundo plano para PinFlow si está disponible.</string>
+    <string name="oem_guidance_tips_pixel">Pixel / AOSP:\n• Verifica que Google Wallpapers o el selector de fondos animados del sistema estén habilitados en Ajustes &gt; Apps.</string>
+    <string name="oem_guidance_tips_generic">Recomendaciones generales:\n• Revisa Ajustes &gt; Apps para comprobar que Google Wallpapers o el selector de fondos animados estén habilitados.\n• Desactiva la optimización de batería para PinFlow.\n• Envía el informe de diagnóstico para inspeccionar los errores exactos.</string>
+    <string name="oem_guidance_btn_report">Ver diagnóstico y reportar</string>
+    <string name="oem_guidance_btn_retry">Reintentar selector</string>
+    <string name="oem_guidance_btn_play_store">Abrir Google Wallpapers</string>
 </resources>

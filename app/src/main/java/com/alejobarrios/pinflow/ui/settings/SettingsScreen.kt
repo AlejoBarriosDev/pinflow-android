@@ -13,11 +13,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -26,13 +30,16 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -42,26 +49,38 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alejobarrios.pinflow.BuildConfig
 import com.alejobarrios.pinflow.R
+import com.alejobarrios.pinflow.diagnostics.DiagnosticsLogStore
+import com.alejobarrios.pinflow.diagnostics.DiagnosticsReportBuilder
 import com.alejobarrios.pinflow.domain.model.AppLanguage
 import com.alejobarrios.pinflow.domain.model.PlaybackSettings
 import com.alejobarrios.pinflow.domain.model.ScaleMode
 import com.alejobarrios.pinflow.domain.model.ThemeMode
+import com.alejobarrios.pinflow.ui.components.DiagnosticsReportDialog
 import com.alejobarrios.pinflow.ui.components.formatBytesToMb
 import com.alejobarrios.pinflow.ui.components.formatSpeedLabel
+import com.alejobarrios.pinflow.wallpaper.compat.LiveWallpaperCompatibilityManager
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel,
+    compatibilityManager: LiveWallpaperCompatibilityManager? = null,
+    diagnosticsLogStore: DiagnosticsLogStore? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val supportsDynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    var showDiagnosticsDialog by remember { mutableStateOf(false) }
+    var diagnosticsReportText by remember { mutableStateOf("") }
+    var hasPendingCrash by remember {
+        mutableStateOf(diagnosticsLogStore?.hasPendingCrash() == true)
+    }
 
     LaunchedEffect(Unit) {
         viewModel.refreshStorageUsage()
+        hasPendingCrash = diagnosticsLogStore?.hasPendingCrash() == true
     }
 
     val feedbackText = when (state.feedback) {
@@ -269,6 +288,50 @@ fun SettingsScreen(
                 }
             }
 
+            // Diagnostics & Support Section
+            SettingsSectionCard(title = stringResource(R.string.settings_section_diagnostics)) {
+                Text(
+                    text = stringResource(R.string.settings_diagnostics_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (hasPendingCrash) {
+                    Surface(
+                        shape = MaterialTheme.shapes.small,
+                        color = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_diagnostics_pending_crash),
+                            style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        )
+                    }
+                }
+                OutlinedButton(
+                    onClick = {
+                        val store = diagnosticsLogStore ?: DiagnosticsLogStore(context.filesDir)
+                        val manager = compatibilityManager ?: LiveWallpaperCompatibilityManager(context.applicationContext)
+                        diagnosticsReportText = DiagnosticsReportBuilder.buildReport(
+                            compatibilityReport = manager.inspectDevice(),
+                            lastPickerAttempts = manager.getLastAttempts(),
+                            logStore = store,
+                        )
+                        store.clearPendingCrash()
+                        hasPendingCrash = false
+                        showDiagnosticsDialog = true
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.BugReport,
+                        contentDescription = null,
+                        modifier = Modifier.padding(end = 8.dp),
+                    )
+                    Text(stringResource(R.string.settings_diagnostics_btn_view))
+                }
+            }
+
             // About Section
             SettingsSectionCard(title = stringResource(R.string.settings_section_about)) {
                 Text(
@@ -284,6 +347,24 @@ fun SettingsScreen(
 
             Spacer(Modifier.height(8.dp))
         }
+    }
+
+    if (showDiagnosticsDialog) {
+        DiagnosticsReportDialog(
+            reportText = diagnosticsReportText,
+            onClearLogs = {
+                val store = diagnosticsLogStore ?: DiagnosticsLogStore(context.filesDir)
+                val manager = compatibilityManager ?: LiveWallpaperCompatibilityManager(context.applicationContext)
+                store.clearAll()
+                hasPendingCrash = false
+                diagnosticsReportText = DiagnosticsReportBuilder.buildReport(
+                    compatibilityReport = manager.inspectDevice(),
+                    lastPickerAttempts = manager.getLastAttempts(),
+                    logStore = store,
+                )
+            },
+            onDismiss = { showDiagnosticsDialog = false },
+        )
     }
 
     if (state.showClearLibraryDialog) {

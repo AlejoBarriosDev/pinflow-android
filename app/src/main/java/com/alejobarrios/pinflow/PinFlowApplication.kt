@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import com.alejobarrios.pinflow.di.PinFlowContainer
+import com.alejobarrios.pinflow.diagnostics.DiagnosticsLogStore
+import com.alejobarrios.pinflow.diagnostics.PinFlowCrashHandler
 import com.alejobarrios.pinflow.domain.contract.HlsCacheProvider
 import com.alejobarrios.pinflow.domain.contract.PinFlowAppGraphProvider
 import com.alejobarrios.pinflow.domain.contract.WallpaperConfigRepository
@@ -15,7 +17,11 @@ import com.alejobarrios.pinflow.domain.model.AppLanguage
  */
 class PinFlowApplication : Application(), PinFlowAppGraphProvider {
 
-    val container: PinFlowContainer by lazy { PinFlowContainer(this) }
+    val diagnosticsLogStore: DiagnosticsLogStore by lazy {
+        DiagnosticsLogStore(filesDir)
+    }
+
+    val container: PinFlowContainer by lazy { PinFlowContainer(this, diagnosticsLogStore) }
 
     override val configRepository: WallpaperConfigRepository
         get() = container.configRepository
@@ -27,6 +33,7 @@ class PinFlowApplication : Application(), PinFlowAppGraphProvider {
         get() = container.hlsCacheProvider
 
     override fun onCreate() {
+        PinFlowCrashHandler.install(diagnosticsLogStore)
         super.onCreate()
         if (AppCompatDelegate.getApplicationLocales().isEmpty) {
             AppCompatDelegate.setApplicationLocales(

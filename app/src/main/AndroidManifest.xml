@@ -20,6 +20,21 @@
         <intent>
             <action android:name="android.intent.action.SET_WALLPAPER" />
         </intent>
+        <intent>
+            <action android:name="android.service.wallpaper.WallpaperService" />
+        </intent>
+        <package android:name="com.android.wallpaper.livepicker" />
+        <package android:name="com.android.wallpaper" />
+        <package android:name="com.google.android.apps.wallpaper" />
+        <package android:name="com.motorola.personalize" />
+        <package android:name="com.motorola.wallpaper.cn" />
+        <package android:name="com.samsung.android.app.dressroom" />
+        <package android:name="com.samsung.android.themestore" />
+        <package android:name="com.android.thememanager" />
+        <package android:name="com.miui.miwallpaper" />
+        <package android:name="com.oplus.wallpapers" />
+        <package android:name="com.heytap.themestore" />
+        <package android:name="com.vivo.livewallpaper" />
     </queries>
 
     <application

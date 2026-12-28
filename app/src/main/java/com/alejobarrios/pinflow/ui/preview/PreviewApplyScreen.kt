@@ -106,6 +106,8 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.alejobarrios.pinflow.R
+import com.alejobarrios.pinflow.diagnostics.DiagnosticsLogStore
+import com.alejobarrios.pinflow.diagnostics.DiagnosticsReportBuilder
 import com.alejobarrios.pinflow.domain.contract.HlsCacheProvider
 import com.alejobarrios.pinflow.domain.model.MediaType
 import com.alejobarrios.pinflow.domain.model.PlaybackSettings
@@ -113,9 +115,13 @@ import com.alejobarrios.pinflow.domain.model.ScaleMode
 import com.alejobarrios.pinflow.domain.model.ScreenSlotConfig
 import com.alejobarrios.pinflow.domain.model.TargetMode
 import com.alejobarrios.pinflow.domain.model.WallpaperItem
+import com.alejobarrios.pinflow.ui.components.DiagnosticsReportDialog
+import com.alejobarrios.pinflow.ui.components.OemCompatibilityDialog
 import com.alejobarrios.pinflow.ui.components.WallpaperThumbnail
 import com.alejobarrios.pinflow.ui.components.formatSpeedLabel
 import com.alejobarrios.pinflow.ui.theme.PinFlowSolidColorSwatches
+import com.alejobarrios.pinflow.wallpaper.compat.LiveWallpaperCompatibilityManager
+import com.alejobarrios.pinflow.wallpaper.compat.WallpaperCompatibilityPolicy
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -124,14 +130,25 @@ fun PreviewApplyScreen(
     viewModel: PreviewApplyViewModel,
     hlsCacheProvider: HlsCacheProvider,
     onNavigateBack: () -> Unit,
+    compatibilityManager: LiveWallpaperCompatibilityManager? = null,
+    diagnosticsLogStore: DiagnosticsLogStore? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
+    val resolvedCompatManager = remember(compatibilityManager, context) {
+        compatibilityManager ?: LiveWallpaperCompatibilityManager(context.applicationContext)
+    }
+    val resolvedLogStore = remember(diagnosticsLogStore, context) {
+        diagnosticsLogStore ?: DiagnosticsLogStore(context.filesDir)
+    }
+
     var pendingGalleryTarget by remember { mutableStateOf<SlotPickerTarget?>(null) }
     var videoPickerTarget by remember { mutableStateOf<SlotPickerTarget?>(null) }
+    var showDiagnosticsDialog by remember { mutableStateOf(false) }
+    var diagnosticsReportText by remember { mutableStateOf("") }
 
     val galleryPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -149,7 +166,7 @@ fun PreviewApplyScreen(
 
     LaunchedEffect(state.launchPickerEvent) {
         if (state.launchPickerEvent) {
-            viewModel.onPickerLaunchConsumed(context)
+            viewModel.onPickerLaunchConsumed(context, resolvedCompatManager)
         }
     }
 
@@ -594,6 +611,50 @@ fun PreviewApplyScreen(
                     Text(stringResource(R.string.action_close))
                 }
             },
+        )
+    }
+
+    // OEM / Fallback Compatibility Guidance Dialog
+    state.oemGuidanceOutcome?.let { outcome ->
+        val oemFamily = remember(resolvedCompatManager) {
+            WallpaperCompatibilityPolicy.detectOemFamily(
+                manufacturer = android.os.Build.MANUFACTURER.orEmpty(),
+                brand = android.os.Build.BRAND.orEmpty(),
+            )
+        }
+        OemCompatibilityDialog(
+            outcome = outcome,
+            oemFamily = oemFamily,
+            onOpenDiagnostics = {
+                viewModel.onDismissOemGuidance()
+                diagnosticsReportText = DiagnosticsReportBuilder.buildReport(
+                    compatibilityReport = resolvedCompatManager.inspectDevice(),
+                    lastPickerAttempts = resolvedCompatManager.getLastAttempts(),
+                    logStore = resolvedLogStore,
+                )
+                resolvedLogStore.clearPendingCrash()
+                showDiagnosticsDialog = true
+            },
+            onRetryPicker = viewModel::onRetryPickerFromGuidance,
+            onOpenGoogleWallpapers = {
+                resolvedCompatManager.openPlayStoreListing(context)
+            },
+            onDismiss = viewModel::onDismissOemGuidance,
+        )
+    }
+
+    if (showDiagnosticsDialog) {
+        DiagnosticsReportDialog(
+            reportText = diagnosticsReportText,
+            onClearLogs = {
+                resolvedLogStore.clearAll()
+                diagnosticsReportText = DiagnosticsReportBuilder.buildReport(
+                    compatibilityReport = resolvedCompatManager.inspectDevice(),
+                    lastPickerAttempts = resolvedCompatManager.getLastAttempts(),
+                    logStore = resolvedLogStore,
+                )
+            },
+            onDismiss = { showDiagnosticsDialog = false },
         )
     }
 }

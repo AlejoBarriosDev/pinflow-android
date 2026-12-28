@@ -204,4 +204,67 @@
     <string name="cd_wallpaper_thumbnail">Wallpaper thumbnail</string>
     <string name="cd_more_options">More options</string>
     <string name="cd_play_pause">Play or pause</string>
+
+    <!-- J. Diagnostics & Error Report -->
+    <string name="settings_section_diagnostics">Diagnostics &amp; support</string>
+    <string name="settings_diagnostics_desc">View device compatibility checks, recent errors, and share a report if something does not work on your phone.</string>
+    <string name="settings_diagnostics_pending_crash">A previous crash log is ready to review.</string>
+    <string name="settings_diagnostics_btn_view">View diagnostic report</string>
+    <string name="diagnostics_dialog_title">Diagnostic report</string>
+    <string name="diagnostics_dialog_subtitle">Includes app version, device model, Android version, wallpaper picker checks, and recent error logs. No personal data.</string>
+    <string name="diagnostics_btn_copy">Copy</string>
+    <string name="diagnostics_btn_share">Share</string>
+    <string name="diagnostics_btn_github">Report on GitHub</string>
+    <string name="diagnostics_btn_clear">Clear logs</string>
+    <string name="diagnostics_copied_toast">Diagnostic report copied to clipboard.</string>
+    <string name="diagnostics_copy_failed">Could not copy diagnostic report.</string>
+    <string name="diagnostics_share_failed">Could not open share sheet for diagnostic report.</string>
+    <string name="diagnostics_github_open_failed">Could not open GitHub Issues in a browser.</string>
+    <string name="diagnostics_logs_cleared">Diagnostic logs cleared.</string>
+    <string name="diagnostics_share_title">Share PinFlow diagnostic report</string>
+    <string name="diagnostics_github_issue_title">Live Wallpaper compatibility / error report</string>
+    <string name="diagnostics_crash_dialog_title">Previous error detected</string>
+    <string name="diagnostics_crash_dialog_message">PinFlow closed unexpectedly the last time it ran. You can view and share the diagnostic report to help fix it.</string>
+    <string name="diagnostics_crash_btn_view">View report</string>
+    <string name="diagnostics_crash_btn_dismiss">Dismiss</string>
+
+    <!-- K. Startup Requirements & Permissions -->
+    <string name="requirements_title_issues">Device checks (%1$d)</string>
+    <string name="requirements_title_blocked">Wallpaper setup blocked (%1$d)</string>
+    <string name="requirements_live_feature_title">Live wallpaper support</string>
+    <string name="requirements_live_feature_missing">This device reports FEATURE_LIVE_WALLPAPER as unavailable. Only static wallpapers may work.</string>
+    <string name="requirements_wallpaper_supported_title">System wallpaper support</string>
+    <string name="requirements_wallpaper_not_supported">This Android profile or device reports that wallpapers are not supported.</string>
+    <string name="requirements_wallpaper_allowed_title">Permission to change wallpaper</string>
+    <string name="requirements_picker_title">Live wallpaper picker</string>
+    <string name="requirements_picker_missing">No standard live wallpaper picker activity was detected on this phone.</string>
+    <string name="requirements_battery_title">Battery optimization</string>
+    <string name="requirements_battery_active">Allowing unrestricted battery helps prevent Android from stopping your animated wallpaper.</string>
+    <string name="requirements_oem_quirk_title">Manufacturer tips (%1$s)</string>
+    <string name="requirements_oem_quirk_body">Some devices hide or restrict third-party live wallpapers. Open diagnostics or check Google Wallpapers if PinFlow does not appear.</string>
+    <string name="requirements_btn_diagnostics">Diagnostics</string>
+    <string name="requirements_btn_battery_settings">Battery settings</string>
+    <string name="requirements_btn_app_settings">App settings</string>
+    <string name="requirements_btn_google_wallpapers">Google Wallpapers</string>
+    <string name="requirements_btn_dismiss">Hide</string>
+    <string name="requirements_cd_expand">Show details</string>
+    <string name="requirements_cd_collapse">Hide details</string>
+
+    <!-- L. OEM Compatibility Guidance -->
+    <string name="oem_guidance_title_fallback">Standard picker not available</string>
+    <string name="oem_guidance_title_blocked">Blocked by Android policy</string>
+    <string name="oem_guidance_title_none">Could not open live wallpaper picker</string>
+    <string name="oem_guidance_body_fallback">Android could not open a direct live wallpaper preview for PinFlow, so it fell back to the generic wallpaper app or chooser. Check the tips below or share a diagnostic report so we can investigate your device.</string>
+    <string name="oem_guidance_body_blocked">This device or work profile currently prevents changing the wallpaper.</string>
+    <string name="oem_guidance_body_none">No compatible live wallpaper picker responded on this device.</string>
+    <string name="oem_guidance_tips_motorola">Motorola (HelloUI / MyUX):\n• Some Moto G builds hide or disable the AOSP Live Wallpaper Picker.\n• Open Settings &gt; Apps &gt; PinFlow &gt; Battery &gt; Unrestricted.\n• Share the diagnostic report so we can inspect which wallpaper packages are enabled on your phone.</string>
+    <string name="oem_guidance_tips_samsung">Samsung (OneUI):\n• Open Wallpaper and style &gt; Change wallpapers &gt; Wallpaper services.\n• Make sure battery usage for PinFlow is set to Unrestricted.</string>
+    <string name="oem_guidance_tips_xiaomi">Xiaomi (HyperOS / MIUI):\n• Some builds require setting a video wallpaper in Themes first.\n• Enable Autostart and set Battery saver to No restrictions for PinFlow.</string>
+    <string name="oem_guidance_tips_oplus">Oppo / Realme / OnePlus (ColorOS / OxygenOS):\n• Check Wallpapers or Theme Store for live/video wallpaper options.\n• Allow background activity and disable battery optimization for PinFlow.</string>
+    <string name="oem_guidance_tips_vivo">Vivo (Funtouch / OriginOS):\n• Some ROMs restrict third-party live wallpaper pickers.\n• Enable high background power consumption for PinFlow if available.</string>
+    <string name="oem_guidance_tips_pixel">Pixel / AOSP:\n• Make sure Google Wallpapers or the system Live Wallpaper Picker is enabled in Settings &gt; Apps.</string>
+    <string name="oem_guidance_tips_generic">General Android tips:\n• Check Settings &gt; Apps to verify Google Wallpapers or Live Wallpaper Picker is enabled.\n• Disable battery optimization for PinFlow.\n• Send the diagnostic report to inspect exact intent errors.</string>
+    <string name="oem_guidance_btn_report">View diagnostics &amp; report</string>
+    <string name="oem_guidance_btn_retry">Retry picker</string>
+    <string name="oem_guidance_btn_play_store">Open Google Wallpapers</string>
 </resources>

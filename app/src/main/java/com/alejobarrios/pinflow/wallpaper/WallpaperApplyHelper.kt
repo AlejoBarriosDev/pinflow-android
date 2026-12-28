@@ -1,13 +1,13 @@
 package com.alejobarrios.pinflow.wallpaper
 
-import android.app.Activity
 import android.app.WallpaperManager
-import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import com.alejobarrios.pinflow.wallpaper.compat.LiveWallpaperCompatibilityManager
+import com.alejobarrios.pinflow.wallpaper.compat.PickerLaunchOutcome
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -51,40 +51,29 @@ object WallpaperApplyHelper {
     }
 
     /**
-     * Safely launches the system live wallpaper picker by trying intents in order of specificity:
-     * direct PinFlow preview ([WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER]), the system live
-     * wallpaper chooser ([WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER]), and finally the generic
-     * wallpaper setter ([Intent.ACTION_SET_WALLPAPER]). Trying [Context.startActivity] directly
-     * avoids false negatives from Android 11+ package visibility filtering on `resolveActivity`.
+     * Safely launches the system live wallpaper picker via [LiveWallpaperCompatibilityManager]
+     * and returns the detailed [PickerLaunchOutcome] so callers can distinguish direct live
+     * pickers from static fallback choosers or policy blockers.
      */
-    fun launchLiveWallpaperPicker(context: Context): Boolean {
-        val directIntent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
-            putExtra(
-                WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
-                ComponentName(context, PinFlowWallpaperService::class.java),
-            )
-        }
-        val candidates = listOf(
-            directIntent,
-            Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER),
-            Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), null),
-        )
-        for (intent in candidates) {
-            if (context !is Activity) {
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            val started = try {
-                context.startActivity(intent)
-                true
-            } catch (_: ActivityNotFoundException) {
-                false
-            } catch (_: SecurityException) {
-                false
-            }
-            if (started) return true
-        }
-        return false
-    }
+    fun launchLiveWallpaperPickerDetailed(
+        context: Context,
+        compatibilityManager: LiveWallpaperCompatibilityManager =
+            LiveWallpaperCompatibilityManager(context.applicationContext),
+    ): PickerLaunchOutcome = compatibilityManager.launchLiveWallpaperPicker(
+        context = context,
+        serviceClass = PinFlowWallpaperService::class.java,
+    )
+
+    /**
+     * Backward-compatible boolean wrapper returning true only when a live wallpaper picker
+     * launched successfully (excluding static fallback choosers).
+     */
+    fun launchLiveWallpaperPicker(
+        context: Context,
+        compatibilityManager: LiveWallpaperCompatibilityManager =
+            LiveWallpaperCompatibilityManager(context.applicationContext),
+    ): Boolean = launchLiveWallpaperPickerDetailed(context, compatibilityManager) is
+        PickerLaunchOutcome.LaunchedLivePicker
 
     /**
      * Decodes [imagePath] with safe downsampling and applies it as a static wallpaper on

@@ -17,6 +17,8 @@ import com.alejobarrios.pinflow.domain.model.TargetMode
 import com.alejobarrios.pinflow.domain.model.WallpaperItem
 import com.alejobarrios.pinflow.ui.theme.PinFlowSolidColorSwatches
 import com.alejobarrios.pinflow.wallpaper.WallpaperApplyHelper
+import com.alejobarrios.pinflow.wallpaper.compat.LiveWallpaperCompatibilityManager
+import com.alejobarrios.pinflow.wallpaper.compat.PickerLaunchOutcome
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -60,6 +62,7 @@ data class PreviewApplyUiState(
     val isApplying: Boolean = false,
     val feedback: PreviewFeedback? = null,
     val launchPickerEvent: Boolean = false,
+    val oemGuidanceOutcome: PickerLaunchOutcome? = null,
 )
 
 class PreviewApplyViewModel(
@@ -290,12 +293,35 @@ class PreviewApplyViewModel(
         }
     }
 
-    fun onPickerLaunchConsumed(context: Context) {
+    fun onPickerLaunchConsumed(
+        context: Context,
+        compatibilityManager: LiveWallpaperCompatibilityManager =
+            LiveWallpaperCompatibilityManager(context.applicationContext),
+    ) {
         _uiState.update { it.copy(launchPickerEvent = false) }
-        val launched = WallpaperApplyHelper.launchLiveWallpaperPicker(context)
-        if (!launched) {
-            _uiState.update { it.copy(feedback = PreviewFeedback.UNSUPPORTED_LIVE_WALLPAPER) }
+        val outcome = WallpaperApplyHelper.launchLiveWallpaperPickerDetailed(
+            context = context,
+            compatibilityManager = compatibilityManager,
+        )
+        when (outcome) {
+            is PickerLaunchOutcome.LaunchedLivePicker -> {
+                _uiState.update { it.copy(oemGuidanceOutcome = null) }
+            }
+            is PickerLaunchOutcome.LaunchedFallbackChooser,
+            is PickerLaunchOutcome.BlockedBySystem,
+            is PickerLaunchOutcome.NoPickerAvailable,
+            -> {
+                _uiState.update { it.copy(oemGuidanceOutcome = outcome) }
+            }
         }
+    }
+
+    fun onDismissOemGuidance() {
+        _uiState.update { it.copy(oemGuidanceOutcome = null) }
+    }
+
+    fun onRetryPickerFromGuidance() {
+        _uiState.update { it.copy(oemGuidanceOutcome = null, launchPickerEvent = true) }
     }
 
     fun onApplyStaticWallpaper(context: Context, targetFlags: Int) {

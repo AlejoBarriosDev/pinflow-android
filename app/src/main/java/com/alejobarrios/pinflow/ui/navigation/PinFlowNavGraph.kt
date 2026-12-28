@@ -131,6 +131,8 @@ fun PinFlowNavGraph(
                 )
                 HomeScreen(
                     viewModel = homeViewModel,
+                    compatibilityManager = container.compatibilityManager,
+                    diagnosticsLogStore = container.diagnosticsLogStore,
                     pendingSharedText = pendingSharedText,
                     onSharedTextConsumed = onSharedTextConsumed,
                     onNavigateToPreview = { wallpaperId ->
@@ -171,7 +173,11 @@ fun PinFlowNavGraph(
                         hlsCacheProvider = container.hlsCacheProvider,
                     ),
                 )
-                SettingsScreen(viewModel = settingsViewModel)
+                SettingsScreen(
+                    viewModel = settingsViewModel,
+                    compatibilityManager = container.compatibilityManager,
+                    diagnosticsLogStore = container.diagnosticsLogStore,
+                )
             }
 
             composable(
@@ -195,6 +201,8 @@ fun PinFlowNavGraph(
                 PreviewApplyScreen(
                     viewModel = previewViewModel,
                     hlsCacheProvider = container.hlsCacheProvider,
+                    compatibilityManager = container.compatibilityManager,
+                    diagnosticsLogStore = container.diagnosticsLogStore,
                     onNavigateBack = { navController.popBackStack() },
                 )
             }
