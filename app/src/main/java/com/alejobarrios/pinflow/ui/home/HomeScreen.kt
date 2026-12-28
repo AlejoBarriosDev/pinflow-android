@@ -614,7 +614,7 @@ private fun ActiveSlotPreviewCard(
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(Color(slot.argbColor.toULong())),
+                                .background(Color(slot.argbColor)),
                         )
                     }
                     else -> {

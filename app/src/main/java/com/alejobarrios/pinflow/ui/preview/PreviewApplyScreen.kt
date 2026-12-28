@@ -795,7 +795,7 @@ private fun ComplementarySlotCard(
                         modifier = Modifier
                             .size(32.dp)
                             .clip(CircleShape)
-                            .background(Color(argb.toULong()))
+                            .background(Color(argb))
                             .border(
                                 border = BorderStroke(
                                     width = if (selected) 2.5.dp else 1.dp,
