@@ -51,22 +51,39 @@ object WallpaperApplyHelper {
     }
 
     /**
-     * Safely launches the system live wallpaper picker intent. Adds [Intent.FLAG_ACTIVITY_NEW_TASK]
-     * when called from a non-[Activity] context.
+     * Safely launches the system live wallpaper picker by trying intents in order of specificity:
+     * direct PinFlow preview ([WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER]), the system live
+     * wallpaper chooser ([WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER]), and finally the generic
+     * wallpaper setter ([Intent.ACTION_SET_WALLPAPER]). Trying [Context.startActivity] directly
+     * avoids false negatives from Android 11+ package visibility filtering on `resolveActivity`.
      */
     fun launchLiveWallpaperPicker(context: Context): Boolean {
-        val intent = buildLiveWallpaperIntent(context)
-        if (context !is Activity) {
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val directIntent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
+            putExtra(
+                WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                ComponentName(context, PinFlowWallpaperService::class.java),
+            )
         }
-        return try {
-            context.startActivity(intent)
-            true
-        } catch (_: ActivityNotFoundException) {
-            false
-        } catch (_: SecurityException) {
-            false
+        val candidates = listOf(
+            directIntent,
+            Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER),
+            Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), null),
+        )
+        for (intent in candidates) {
+            if (context !is Activity) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            val started = try {
+                context.startActivity(intent)
+                true
+            } catch (_: ActivityNotFoundException) {
+                false
+            } catch (_: SecurityException) {
+                false
+            }
+            if (started) return true
         }
+        return false
     }
 
     /**
