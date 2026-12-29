@@ -201,4 +201,31 @@ class WallpaperCompatibilityPolicyTest {
             WallpaperCompatibilityPolicy.ADB_ENABLE_LIVE_PICKER_CMD,
         )
     }
+
+    @Test
+    fun evaluateIssues_downgradesMissingFeatureWhenPickerAvailable() {
+        val withPicker = WallpaperCompatibilityPolicy.evaluateIssues(
+            hasLiveWallpaperFeature = false,
+            isWallpaperSupported = true,
+            isSetWallpaperAllowed = true,
+            hasDirectLivePicker = true,
+            hasLiveChooser = true,
+            isIgnoringBatteryOptimizations = false,
+            oemFamily = OemFamily.MOTOROLA,
+        )
+        val featureIssueWithPicker = withPicker.first { it.kind == CompatibilityIssueKind.LIVE_WALLPAPER_FEATURE_MISSING }
+        assertEquals(IssueSeverity.INFO, featureIssueWithPicker.severity)
+
+        val withoutPicker = WallpaperCompatibilityPolicy.evaluateIssues(
+            hasLiveWallpaperFeature = false,
+            isWallpaperSupported = true,
+            isSetWallpaperAllowed = true,
+            hasDirectLivePicker = false,
+            hasLiveChooser = false,
+            isIgnoringBatteryOptimizations = false,
+            oemFamily = OemFamily.MOTOROLA,
+        )
+        val featureIssueWithoutPicker = withoutPicker.first { it.kind == CompatibilityIssueKind.LIVE_WALLPAPER_FEATURE_MISSING }
+        assertEquals(IssueSeverity.BLOCKER, featureIssueWithoutPicker.severity)
+    }
 }

@@ -228,7 +228,11 @@ object WallpaperCompatibilityPolicy {
         if (!hasLiveWallpaperFeature) {
             issues += CompatibilityIssue(
                 kind = CompatibilityIssueKind.LIVE_WALLPAPER_FEATURE_MISSING,
-                severity = IssueSeverity.BLOCKER,
+                severity = if (hasDirectLivePicker || hasLiveChooser) {
+                    IssueSeverity.INFO
+                } else {
+                    IssueSeverity.BLOCKER
+                },
                 oemFamily = oemFamily,
             )
         }

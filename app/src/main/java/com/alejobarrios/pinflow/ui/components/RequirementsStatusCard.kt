@@ -62,7 +62,8 @@ fun RequirementsStatusCard(
     if (issues.isEmpty()) return
 
     val hasBlocker = report.hasBlocker
-    var expanded by rememberSaveable { mutableStateOf(hasBlocker) }
+    val hasBatteryWarning = issues.any { it.kind == CompatibilityIssueKind.BATTERY_OPTIMIZATION_ACTIVE }
+    var expanded by rememberSaveable { mutableStateOf(hasBlocker || hasBatteryWarning) }
 
     val containerColor = if (hasBlocker) {
         MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f)

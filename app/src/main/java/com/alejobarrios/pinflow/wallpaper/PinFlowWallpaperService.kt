@@ -99,7 +99,11 @@ class PinFlowWallpaperService : WallpaperService() {
                 when (intent?.action) {
                     Intent.ACTION_SCREEN_OFF -> {
                         isDeviceLocked = true
-                        resolveAndRenderCurrentSlot()
+                        resolveJob?.cancel()
+                        resolveJob = null
+                        releaseGifPlayer()
+                        releaseExoPlayer()
+                        currentVideoPathOrUrl = null
                     }
 
                     Intent.ACTION_USER_PRESENT -> {
