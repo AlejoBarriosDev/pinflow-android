@@ -101,8 +101,19 @@ class PinFlowWallpaperService : WallpaperService() {
                         isDeviceLocked = true
                         resolveJob?.cancel()
                         resolveJob = null
-                        releaseGifPlayer()
-                        releaseExoPlayer()
+                        gifPlayer?.pause()
+                        exoPlayer?.let { player ->
+                            try {
+                                player.playWhenReady = false
+                                player.stop()
+                            } catch (t: Throwable) {
+                                (application as? PinFlowApplication)?.diagnosticsLogStore?.log(
+                                    level = "WARN",
+                                    tag = "WallpaperPlayer",
+                                    message = "Failed to stop ExoPlayer on screen off: ${t.javaClass.simpleName}: ${t.message}",
+                                )
+                            }
+                        }
                         currentVideoPathOrUrl = null
                     }
 
@@ -556,6 +567,8 @@ class PinFlowWallpaperService : WallpaperService() {
         private fun releaseExoPlayer() {
             exoPlayer?.let { player ->
                 try {
+                    player.playWhenReady = false
+                    player.stop()
                     player.clearVideoSurface()
                     player.release()
                 } catch (t: Throwable) {
