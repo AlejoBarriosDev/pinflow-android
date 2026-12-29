@@ -283,8 +283,16 @@ class PinFlowWallpaperService : WallpaperService() {
 
                 val slotChanged = resolvedSlot != currentSlot
                 currentSlot = resolvedSlot
+                val stoppedVideo = resolvedSlot is ScreenSlotConfig.VideoSlot &&
+                    exoPlayer != null &&
+                    (currentVideoPathOrUrl == null || exoPlayer?.playbackState == Player.STATE_IDLE)
 
-                if (slotChanged || (exoPlayer == null && gifPlayer == null && !hasStaticBitmap)) {
+                if (slotChanged || stoppedVideo || (exoPlayer == null && gifPlayer == null && !hasStaticBitmap)) {
+                    (application as? PinFlowApplication)?.diagnosticsLogStore?.log(
+                        level = "INFO",
+                        tag = "WallpaperService",
+                        message = "Rendering slot=${resolvedSlot.javaClass.simpleName} (changed=$slotChanged, stoppedVideo=$stoppedVideo)",
+                    )
                     renderSlot(resolvedSlot, itemsById, generation)
                 } else {
                     applyPlaybackState()
