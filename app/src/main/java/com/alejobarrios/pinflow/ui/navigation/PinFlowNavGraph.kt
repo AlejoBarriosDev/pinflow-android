@@ -133,6 +133,7 @@ fun PinFlowNavGraph(
                     viewModel = homeViewModel,
                     compatibilityManager = container.compatibilityManager,
                     diagnosticsLogStore = container.diagnosticsLogStore,
+                    adManager = container.adManager,
                     pendingSharedText = pendingSharedText,
                     onSharedTextConsumed = onSharedTextConsumed,
                     onNavigateToPreview = { wallpaperId ->
@@ -203,6 +204,7 @@ fun PinFlowNavGraph(
                     hlsCacheProvider = container.hlsCacheProvider,
                     compatibilityManager = container.compatibilityManager,
                     diagnosticsLogStore = container.diagnosticsLogStore,
+                    adManager = container.adManager,
                     onNavigateBack = { navController.popBackStack() },
                 )
             }

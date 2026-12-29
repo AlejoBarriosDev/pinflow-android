@@ -8,3 +8,8 @@
     public static final ** Companion;
     public static ** serializer();
 }
+
+# Google Mobile Ads SDK (supplements AAR consumer rules)
+-keep class com.google.android.gms.ads.** { *; }
+-keep class com.google.ads.mediation.** { *; }
+-dontwarn com.google.android.gms.ads.**

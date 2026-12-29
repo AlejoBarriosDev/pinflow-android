@@ -180,7 +180,7 @@
     <string name="settings_language_en">English</string>
     <string name="settings_section_about">Acerca de</string>
     <string name="settings_about_version">PinFlow %1$s</string>
-    <string name="settings_about_privacy" formatted="false">Extracción 100% en el dispositivo — sin servidores externos ni permisos invasivos de almacenamiento.</string>
+    <string name="settings_about_privacy" formatted="false">La extracción de medios se realiza en tu dispositivo. Esta versión gratuita muestra anuncios de Google AdMob para apoyar el desarrollo.</string>
 
     <!-- H. Extraction, Download, Import & Apply Error Messages -->
     <string name="error_invalid_url">Enlace inválido. Pega una URL http:// o https:// válida.</string>
@@ -272,4 +272,12 @@
     <string name="oem_guidance_btn_report">Ver diagnóstico y reportar</string>
     <string name="oem_guidance_btn_retry">Reintentar selector</string>
     <string name="oem_guidance_btn_play_store">Abrir Google Wallpapers</string>
+
+    <!-- M. Ads & Privacy Disclosures -->
+    <string name="ad_label">Publicidad</string>
+    <string name="settings_about_ads_note">Los anuncios son servidos por Google Mobile Ads (AdMob) y pueden usar el ID de publicidad de Android (AD_ID). Puedes gestionar la personalización de anuncios desde los ajustes de Android.</string>
+    <string name="settings_btn_privacy_policy">Política de privacidad</string>
+    <string name="settings_btn_ad_preferences">Preferencias de anuncios</string>
+    <string name="settings_privacy_open_failed">No se pudo abrir la Política de privacidad en el navegador.</string>
+    <string name="settings_ad_preferences_unavailable">Abre Ajustes de Android &gt; Google &gt; Anuncios (o Privacidad &gt; Anuncios) para gestionar tus preferencias.</string>
 </resources>

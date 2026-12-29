@@ -1,5 +1,7 @@
 package com.alejobarrios.pinflow.ui.settings
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,6 +17,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.Policy
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -39,6 +43,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +54,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alejobarrios.pinflow.BuildConfig
 import com.alejobarrios.pinflow.R
+import com.alejobarrios.pinflow.ads.BannerAdView
+import com.alejobarrios.pinflow.ads.BannerPlacement
 import com.alejobarrios.pinflow.diagnostics.DiagnosticsLogStore
 import com.alejobarrios.pinflow.diagnostics.DiagnosticsReportBuilder
 import com.alejobarrios.pinflow.domain.model.AppLanguage
@@ -59,6 +66,9 @@ import com.alejobarrios.pinflow.ui.components.DiagnosticsReportDialog
 import com.alejobarrios.pinflow.ui.components.formatBytesToMb
 import com.alejobarrios.pinflow.ui.components.formatSpeedLabel
 import com.alejobarrios.pinflow.wallpaper.compat.LiveWallpaperCompatibilityManager
+import kotlinx.coroutines.launch
+
+private const val PRIVACY_POLICY_URL = "https://alejobarriosdev.github.io/pinflow-android/"
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -69,8 +79,11 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val privacyOpenFailedMsg = stringResource(R.string.settings_privacy_open_failed)
+    val adPreferencesUnavailableMsg = stringResource(R.string.settings_ad_preferences_unavailable)
     val supportsDynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     var showDiagnosticsDialog by remember { mutableStateOf(false) }
     var diagnosticsReportText by remember { mutableStateOf("") }
@@ -343,7 +356,70 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Text(
+                    text = stringResource(R.string.settings_about_ads_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            val opened = runCatching {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY_URL)).apply {
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                                context.startActivity(intent)
+                            }.isSuccess
+                            if (!opened) {
+                                scope.launch {
+                                    snackbarHostState.showSnackbar(privacyOpenFailedMsg)
+                                }
+                            }
+                        },
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Policy,
+                            contentDescription = null,
+                            modifier = Modifier.padding(end = 6.dp),
+                        )
+                        Text(stringResource(R.string.settings_btn_privacy_policy))
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            val opened = runCatching {
+                                val intent = Intent("com.google.android.gms.settings.ADS_PRIVACY").apply {
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                                context.startActivity(intent)
+                            }.isSuccess || runCatching {
+                                val fallback = Intent(android.provider.Settings.ACTION_PRIVACY_SETTINGS).apply {
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                                context.startActivity(fallback)
+                            }.isSuccess
+                            if (!opened) {
+                                scope.launch {
+                                    snackbarHostState.showSnackbar(adPreferencesUnavailableMsg)
+                                }
+                            }
+                        },
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Tune,
+                            contentDescription = null,
+                            modifier = Modifier.padding(end = 6.dp),
+                        )
+                        Text(stringResource(R.string.settings_btn_ad_preferences))
+                    }
+                }
             }
+
+            BannerAdView(placement = BannerPlacement.SETTINGS)
 
             Spacer(Modifier.height(8.dp))
         }

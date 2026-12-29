@@ -5,6 +5,8 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
+import com.alejobarrios.pinflow.ads.AdManager
+import com.alejobarrios.pinflow.ads.AdMobManager
 import com.alejobarrios.pinflow.data.download.MediaCacheHolder
 import com.alejobarrios.pinflow.data.download.MediaDownloadManager
 import com.alejobarrios.pinflow.data.extractor.MediaUrlExtractor
@@ -93,6 +95,13 @@ class PinFlowContainer(
             okHttpClient = okHttpClient,
             libraryRepository = libraryRepository,
             hlsCacheProvider = hlsCacheProvider,
+        )
+    }
+
+    val adManager: AdManager by lazy {
+        AdMobManager(
+            context = appContext,
+            diagnosticsLogStore = diagnosticsLogStore,
         )
     }
 

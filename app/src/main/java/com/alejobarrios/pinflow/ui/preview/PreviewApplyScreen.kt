@@ -106,6 +106,10 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.alejobarrios.pinflow.R
+import com.alejobarrios.pinflow.ads.AdManager
+import com.alejobarrios.pinflow.ads.AdPlacement
+import com.alejobarrios.pinflow.ads.NoOpAdManager
+import com.alejobarrios.pinflow.ads.findActivity
 import com.alejobarrios.pinflow.diagnostics.DiagnosticsLogStore
 import com.alejobarrios.pinflow.diagnostics.DiagnosticsReportBuilder
 import com.alejobarrios.pinflow.domain.contract.HlsCacheProvider
@@ -132,9 +136,11 @@ fun PreviewApplyScreen(
     onNavigateBack: () -> Unit,
     compatibilityManager: LiveWallpaperCompatibilityManager? = null,
     diagnosticsLogStore: DiagnosticsLogStore? = null,
+    adManager: AdManager = remember { NoOpAdManager() },
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -219,7 +225,11 @@ fun PreviewApplyScreen(
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                     ) {
                         Button(
-                            onClick = { viewModel.onApplyLiveWallpaperClick(context) },
+                            onClick = {
+                                adManager.showVideoAd(activity, AdPlacement.APPLY_WALLPAPER) {
+                                    viewModel.onApplyLiveWallpaperClick(context)
+                                }
+                            },
                             enabled = !state.isApplying,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -386,10 +396,12 @@ fun PreviewApplyScreen(
                                 ) {
                                     OutlinedButton(
                                         onClick = {
-                                            viewModel.onApplyStaticWallpaper(
-                                                context,
-                                                PreviewApplyViewModel.STATIC_FLAG_BOTH,
-                                            )
+                                            adManager.showVideoAd(activity, AdPlacement.APPLY_WALLPAPER) {
+                                                viewModel.onApplyStaticWallpaper(
+                                                    context,
+                                                    PreviewApplyViewModel.STATIC_FLAG_BOTH,
+                                                )
+                                            }
                                         },
                                         enabled = !state.isApplying,
                                     ) {
@@ -397,10 +409,12 @@ fun PreviewApplyScreen(
                                     }
                                     OutlinedButton(
                                         onClick = {
-                                            viewModel.onApplyStaticWallpaper(
-                                                context,
-                                                WallpaperManager.FLAG_SYSTEM,
-                                            )
+                                            adManager.showVideoAd(activity, AdPlacement.APPLY_WALLPAPER) {
+                                                viewModel.onApplyStaticWallpaper(
+                                                    context,
+                                                    WallpaperManager.FLAG_SYSTEM,
+                                                )
+                                            }
                                         },
                                         enabled = !state.isApplying,
                                     ) {
@@ -408,10 +422,12 @@ fun PreviewApplyScreen(
                                     }
                                     OutlinedButton(
                                         onClick = {
-                                            viewModel.onApplyStaticWallpaper(
-                                                context,
-                                                WallpaperManager.FLAG_LOCK,
-                                            )
+                                            adManager.showVideoAd(activity, AdPlacement.APPLY_WALLPAPER) {
+                                                viewModel.onApplyStaticWallpaper(
+                                                    context,
+                                                    WallpaperManager.FLAG_LOCK,
+                                                )
+                                            }
                                         },
                                         enabled = !state.isApplying,
                                     ) {

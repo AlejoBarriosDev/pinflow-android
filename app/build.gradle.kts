@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -7,6 +8,42 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) {
+        file.inputStream().use(::load)
+    }
+}
+
+fun configValue(vararg keys: String): String? {
+    for (key in keys) {
+        val gradleProp = providers.gradleProperty(key).orNull
+        if (!gradleProp.isNullOrBlank()) return gradleProp
+        val envVar = System.getenv(key)
+        if (!envVar.isNullOrBlank()) return envVar
+        val fileProp = keystoreProperties.getProperty(key)
+        if (!fileProp.isNullOrBlank()) return fileProp
+    }
+    return null
+}
+
+// Official Google AdMob test IDs used as safe defaults until production IDs are provided.
+val admobAppId = configValue("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
+val admobBannerId = configValue("ADMOB_BANNER_ID") ?: "ca-app-pub-3940256099942544/6300978111"
+val admobInterstitialVideoId = configValue("ADMOB_INTERSTITIAL_VIDEO_ID") ?: "ca-app-pub-3940256099942544/8691691433"
+val admobRewardedVideoId = configValue("ADMOB_REWARDED_VIDEO_ID") ?: "ca-app-pub-3940256099942544/5224354917"
+val admobEnabled = (configValue("ADMOB_ENABLED") ?: "true").toBooleanStrictOrNull() ?: true
+
+val releaseStoreFile = configValue("KEYSTORE_PATH", "RELEASE_STORE_FILE")?.let { file(it) }
+val releaseStorePassword = configValue("KEYSTORE_PASSWORD", "RELEASE_STORE_PASSWORD")
+val releaseKeyAlias = configValue("KEY_ALIAS", "RELEASE_KEY_ALIAS")
+val releaseKeyPassword = configValue("KEY_PASSWORD", "RELEASE_KEY_PASSWORD")
+val hasReleaseSigning = releaseStoreFile != null &&
+    releaseStoreFile.exists() &&
+    !releaseStorePassword.isNullOrBlank() &&
+    !releaseKeyAlias.isNullOrBlank() &&
+    !releaseKeyPassword.isNullOrBlank()
+
 android {
     namespace = "com.alejobarrios.pinflow"
     compileSdk = 35
@@ -15,16 +52,37 @@ android {
         applicationId = "com.alejobarrios.pinflow"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.0.5"
+        versionCode = 7
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        manifestPlaceholders["ADMOB_APP_ID"] = admobAppId
+        buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_VIDEO_ID", "\"$admobInterstitialVideoId\"")
+        buildConfigField("String", "ADMOB_REWARDED_VIDEO_ID", "\"$admobRewardedVideoId\"")
+        buildConfigField("boolean", "ADMOB_ENABLED", admobEnabled.toString())
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = releaseStoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -106,6 +164,8 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.coil.gif)
     implementation(libs.coil.video)
+
+    implementation(libs.play.services.ads)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

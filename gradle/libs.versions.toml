@@ -16,6 +16,7 @@ kotlinxCoroutines = "1.9.0"
 coil3 = "3.0.4"
 junit = "4.13.2"
 robolectric = "4.14.1"
+playServicesAds = "23.6.0"
 
 [libraries]
 # AndroidX Core, AppCompat, Lifecycle, Navigation & DataStore
@@ -64,6 +65,9 @@ coil-video = { group = "io.coil-kt.coil3", name = "coil-video", version.ref = "c
 # Unit & Robolectric Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+
+# Google Mobile Ads (AdMob)
+play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "playServicesAds" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

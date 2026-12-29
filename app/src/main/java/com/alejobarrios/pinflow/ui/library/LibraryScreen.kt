@@ -54,6 +54,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alejobarrios.pinflow.R
+import com.alejobarrios.pinflow.ads.BannerAdView
+import com.alejobarrios.pinflow.ads.BannerPlacement
 import com.alejobarrios.pinflow.domain.model.WallpaperItem
 import com.alejobarrios.pinflow.ui.components.ActiveSlotPill
 import com.alejobarrios.pinflow.ui.components.MediaBadgePill
@@ -128,7 +130,8 @@ fun LibraryScreen(
                 LibraryEmptyState(
                     onNavigateToHome = onNavigateToHome,
                     modifier = Modifier
-                        .fillMaxSize()
+                        .weight(1f)
+                        .fillMaxWidth()
                         .padding(32.dp),
                 )
             } else {
@@ -137,7 +140,9 @@ fun LibraryScreen(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
                 ) {
                     items(
                         items = state.items,
@@ -153,6 +158,11 @@ fun LibraryScreen(
                     }
                 }
             }
+
+            BannerAdView(
+                placement = BannerPlacement.LIBRARY,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            )
         }
     }
 

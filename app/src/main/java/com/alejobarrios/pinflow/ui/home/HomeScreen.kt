@@ -79,6 +79,12 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alejobarrios.pinflow.R
+import com.alejobarrios.pinflow.ads.AdManager
+import com.alejobarrios.pinflow.ads.AdPlacement
+import com.alejobarrios.pinflow.ads.BannerAdView
+import com.alejobarrios.pinflow.ads.BannerPlacement
+import com.alejobarrios.pinflow.ads.NoOpAdManager
+import com.alejobarrios.pinflow.ads.findActivity
 import com.alejobarrios.pinflow.diagnostics.DiagnosticsLogStore
 import com.alejobarrios.pinflow.diagnostics.DiagnosticsReportBuilder
 import com.alejobarrios.pinflow.domain.model.DownloadState
@@ -103,9 +109,11 @@ fun HomeScreen(
     onNavigateToPreview: (String) -> Unit,
     compatibilityManager: LiveWallpaperCompatibilityManager? = null,
     diagnosticsLogStore: DiagnosticsLogStore? = null,
+    adManager: AdManager = remember { NoOpAdManager() },
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
     val lifecycleOwner = LocalLifecycleOwner.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -286,7 +294,13 @@ fun HomeScreen(
                             imeAction = ImeAction.Go,
                         ),
                         keyboardActions = KeyboardActions(
-                            onGo = { if (!state.isBusy) viewModel.onExtractClick() },
+                            onGo = {
+                                if (!state.isBusy && state.urlInput.isNotBlank()) {
+                                    adManager.showVideoAd(activity, AdPlacement.EXTRACT_URL) {
+                                        viewModel.onExtractClick()
+                                    }
+                                }
+                            },
                         ),
                         trailingIcon = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -306,7 +320,9 @@ fun HomeScreen(
                                             ?.getItemAt(0)
                                             ?.coerceToText(context)
                                             ?.toString()
-                                        viewModel.onClipboardText(text)
+                                        adManager.showVideoAd(activity, AdPlacement.PASTE_URL) {
+                                            viewModel.onClipboardText(text)
+                                        }
                                     },
                                 ) {
                                     Icon(
@@ -320,7 +336,11 @@ fun HomeScreen(
                     )
 
                     Button(
-                        onClick = viewModel::onExtractClick,
+                        onClick = {
+                            adManager.showVideoAd(activity, AdPlacement.EXTRACT_URL) {
+                                viewModel.onExtractClick()
+                            }
+                        },
                         enabled = state.urlInput.isNotBlank() && !state.isBusy,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -365,9 +385,11 @@ fun HomeScreen(
             // Import Local Media button
             OutlinedButton(
                 onClick = {
-                    mediaPickerLauncher.launch(
-                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo),
-                    )
+                    adManager.showVideoAd(activity, AdPlacement.IMPORT_LOCAL) {
+                        mediaPickerLauncher.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo),
+                        )
+                    }
                 },
                 enabled = !state.isBusy,
                 modifier = Modifier
@@ -499,6 +521,8 @@ fun HomeScreen(
                     }
                 }
             }
+
+            BannerAdView(placement = BannerPlacement.HOME)
 
             Spacer(Modifier.height(8.dp))
         }

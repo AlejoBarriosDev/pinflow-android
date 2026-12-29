@@ -40,5 +40,6 @@ class PinFlowApplication : Application(), PinFlowAppGraphProvider {
                 LocaleListCompat.forLanguageTags(AppLanguage.SPANISH.tag),
             )
         }
+        container.adManager.initialize()
     }
 }

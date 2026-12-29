@@ -23,6 +23,11 @@
 *.hprof
 *.jks
 *.keystore
+*.p12
+*.pem
+keystore.properties
+secrets.properties
+.env
 
 # Editor swap files
 *.swp

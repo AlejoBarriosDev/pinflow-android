@@ -6,6 +6,20 @@ Toda la extracción de medios y el almacenamiento se ejecutan **100 % en el disp
 
 ---
 
+## v1.1.0 — Google AdMob & Google Play Store
+
+La versión **1.1.0** (`versionCode = 7`) prepara **PinFlow** para su publicación en **Google Play Store** e integra **Google Mobile Ads (AdMob)** con **IDs de prueba oficiales por defecto** (configurables mediante variables de entorno/Gradle para producción):
+
+- **Política de privacidad (bilingüe ES/EN):** [`docs/privacy.md`](docs/privacy.md)
+- **Política de privacidad web (GitHub Pages):** [`docs/index.html`](docs/index.html) → `https://alejobarriosdev.github.io/pinflow-android/`
+- **Fichas de Play Store y guía de consola:** [`docs/play-store/`](docs/play-store/)
+  - Español: [`listing-es.md`](docs/play-store/listing-es.md)
+  - Inglés: [`listing-en.md`](docs/play-store/listing-en.md)
+  - Seguridad de los datos, clasificación IARC y firma release: [`data-safety-and-rating.md`](docs/play-store/data-safety-and-rating.md)
+- **Recursos gráficos promocionales (ícono, feature graphic y capturas):** [`docs/play-store/assets/`](docs/play-store/assets/)
+
+---
+
 ## Características principales
 
 - **Extracción 100 % en el dispositivo**
@@ -48,13 +62,14 @@ Toda la extracción de medios y el almacenamiento se ejecutan **100 % en el disp
 - **Gradle 8.10.2** (incluido vía `./gradlew`), AGP `8.7.3`, Kotlin `2.0.21`.
 
 ### Permisos mínimos
-PinFlow declara únicamente **3 permisos** en `AndroidManifest.xml` (cero permisos de almacenamiento externo):
+PinFlow declara únicamente **4 permisos** en `AndroidManifest.xml` (cero permisos de almacenamiento externo):
 
 | Permiso | Propósito |
 | --- | --- |
-| `android.permission.INTERNET` | Extraer metadatos y descargar videos/streams desde las URLs proporcionadas por el usuario. |
-| `android.permission.ACCESS_NETWORK_STATE` | Comprobar disponibilidad de red durante extracción y descarga. |
+| `android.permission.INTERNET` | Extraer metadatos, descargar videos/streams desde las URLs proporcionadas por el usuario y cargar anuncios de Google AdMob. |
+| `android.permission.ACCESS_NETWORK_STATE` | Comprobar disponibilidad de red durante extracción, descarga y solicitud de anuncios. |
 | `android.permission.SET_WALLPAPER` | Aplicar fondos estáticos y abrir el selector nativo de Live Wallpaper. |
+| `com.google.android.gms.permission.AD_ID` | Permitir que Google Mobile Ads (AdMob) acceda al ID de publicidad de Android para entrega, medición y prevención de fraude. |
 
 > `android.permission.BIND_WALLPAPER` se declara únicamente como atributo del servicio `<service android:name=".wallpaper.PinFlowWallpaperService">`, tal como exige Android.
 
@@ -121,13 +136,17 @@ cd pinflow-android
 # Análisis estático con Android Lint
 ./gradlew lintDebug
 
+# Generar Android App Bundle (.aab) para Google Play Store (firmado si hay variables/keystore)
+./gradlew bundleRelease
+
 # Todo en un solo comando
-./gradlew testDebugUnitTest assembleDebug lintDebug --console=plain
+./gradlew testDebugUnitTest assembleDebug bundleRelease lintDebug --console=plain
 ```
 
-El APK compilado se genera en:
+Los artefactos compilados se generan en:
 ```text
 app/build/outputs/apk/debug/app-debug.apk
+app/build/outputs/bundle/release/app-release.aab
 ```
 
 ---
